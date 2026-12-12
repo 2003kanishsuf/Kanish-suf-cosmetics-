@@ -1,414 +1,1697 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#17130f"><meta name="description" content="Kanish Suf Cosmetics sales, receipts, stock and business records">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12100d">
+<meta name="description" content="Kanish Suf Cosmetics sales, receipts, credit book, stock, AI message creator and business records">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Kanish Suf Business Book</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Kanish Suf Cosmetics · Business Book</title>
 <style>
-:root{--ink:#17130f;--gold:#c59a45;--cream:#fbf6ec;--red:#b82d32;--muted:#766f65;--line:#e9dfce;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:#f4efe5;color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:linear-gradient(120deg,#17130f,#30251a);color:#fff;padding:18px 16px 14px;position:sticky;top:0;z-index:5;box-shadow:0 3px 15px #0002}
-.brand{display:flex;align-items:center;gap:11px}.mark{width:48px;height:48px;border:2px solid var(--gold);border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:20px;color:#fff;box-shadow:inset 0 0 0 2px #fff2}.brand h1{font-size:19px;margin:0}.brand small{color:#e5c77e;letter-spacing:1.5px;font-size:10px}
-nav{display:flex;gap:7px;overflow:auto;margin-top:15px;padding-bottom:2px}nav button{border:1px solid #ffffff33;background:#ffffff12;color:#fff;padding:9px 12px;border-radius:20px;white-space:nowrap;font-weight:650}nav button.active{background:var(--gold);color:#1b160e;border-color:var(--gold)}
-main{max-width:980px;margin:auto;padding:15px 13px 95px}.page{display:none}.page.active{display:block}.section-title{font-size:21px;margin:5px 0 12px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 3px 12px #24180608;margin-bottom:11px}.stat{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}.amount{font-size:22px;font-weight:800;margin-top:5px}.gold{color:#9b7026}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1;min-width:0}.between{display:flex;justify-content:space-between;align-items:center;gap:10px}.field{margin:10px 0}.field label{display:block;font-size:12px;font-weight:700;color:#665b4d;margin-bottom:5px}
-input,select,textarea{width:100%;border:1px solid #ddd1bd;border-radius:10px;padding:11px 12px;background:#fff;color:#211b14;font:inherit;min-width:0}
-input:focus,select:focus,textarea:focus{outline:2px solid #d9bd80;border-color:var(--gold)}button{cursor:pointer;font:inherit}.btn{border:0;border-radius:11px;padding:11px 14px;font-weight:750;background:var(--ink);color:#fff}.btn.goldbtn{background:var(--gold);color:#21180c}.btn.light{background:#f1e8d8;color:#332719}.btn.red{background:#a52b30}.btn.small{padding:8px 10px;font-size:12px}.btn.full{width:100%}.actions{display:flex;gap:8px;flex-wrap:wrap}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:#766b5d;font-size:11px;text-transform:uppercase}.right{text-align:right}.itemrow{display:grid;grid-template-columns:1.5fr .55fr .8fr 32px;gap:6px;margin:7px 0}.itemrow input{padding:9px 7px}.itemrow button{border:0;border-radius:8px;background:#f8e6e4;color:#a52b30}.totalbox{background:#faf5eb;border-radius:12px;padding:12px}.total-line{display:flex;justify-content:space-between;margin:6px 0}.total-line.final{font-size:19px;font-weight:900;border-top:1px solid var(--line);padding-top:10px}.empty{text-align:center;padding:25px 10px;color:var(--muted)}.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:#f2eadb;color:#73521f}.danger{color:#a52b30}.success{color:#28744d}.hint{font-size:12px;color:var(--muted);line-height:1.5}.hidden{display:none!important}.receipt-paper{background:white;color:#17130f;padding:22px;max-width:440px;margin:auto;border:1px dashed #c9b78e}.receipt-paper h2{text-align:center;margin:0;color:#17130f}.receipt-paper .tag{text-align:center;color:#a52b30;font-size:11px;letter-spacing:2px}.receipt-paper table{font-size:12px}.receipt-paper th,.receipt-paper td{padding:7px 4px}.receipt-paper .foot{text-align:center;border-top:1px solid #ddd;padding-top:12px;margin-top:12px;font-size:12px}
-footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));font-size:11px;color:var(--muted);text-align:center;z-index:4}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.two{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}.itemrow{grid-template-columns:2fr .6fr .8fr 36px}}
-@media print{body{background:#fff}header,nav,footer,.no-print{display:none!important}main{padding:0;max-width:none}.page{display:none!important}#printArea{display:block!important}.receipt-paper{border:0;max-width:none;padding:10mm}}
+:root{
+  --bg:#12100d;
+  --surface:#1a1713;
+  --surface-2:#231f1a;
+  --border:#2e2820;
+  --border-gold:rgba(212,175,55,.35);
+  --gold:#d4af37;
+  --gold-bright:#e8c65c;
+  --gold-soft:rgba(212,175,55,.14);
+  --green:#22c55e;
+  --green-soft:rgba(34,197,94,.14);
+  --red:#ef4444;
+  --red-soft:rgba(239,68,68,.16);
+  --text:#f5f2eb;
+  --muted:#9e9589;
+  --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+
+/* Brand Hero Header with Banner Image */
+.hero-header{
+  position:relative;
+  background:#12100d;
+  border-bottom:1px solid var(--border-gold);
+  overflow:hidden;
+}
+.hero-banner-wrap{
+  position:relative;
+  max-width:960px;
+  margin:0 auto;
+}
+.hero-banner-img{
+  width:100%;
+  height:165px;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+  filter:brightness(.92) contrast(1.04);
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg, rgba(18,16,13,.38) 0%, rgba(18,16,13,.15) 45%, rgba(18,16,13,.96) 100%);
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:10px 14px 10px;
+}
+.hero-top-row{
+  display:flex;justify-content:flex-end;align-items:center;
+}
+.status-pill{
+  display:inline-flex;align-items:center;gap:6px;flex-shrink:0;
+  font-size:11px;font-weight:700;
+  padding:5px 10px;border-radius:999px;
+  background:rgba(18,16,13,.82);
+  backdrop-filter:blur(8px);
+  color:var(--green);
+  border:1px solid rgba(34,197,94,.35);
+}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.hero-bottom-bar{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:8px;
+}
+.hero-sub{
+  font-size:10.5px;font-weight:700;letter-spacing:1.2px;
+  text-transform:uppercase;color:var(--gold-bright);
+  text-shadow:0 1px 4px rgba(0,0,0,.8);
+}
+
+/* Main Content */
+main{max-width:960px;margin:0 auto;padding:14px 14px 106px}
+.page{display:none}
+.page.active{display:block;animation:fadeIn .18s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.section-title{font-size:20px;font-weight:800;margin:0;color:var(--text)}
+.date-pill{
+  font-size:11.5px;font-weight:600;
+  padding:5px 11px;border-radius:999px;
+  background:var(--surface-2);color:var(--gold-bright);
+  border:1px solid var(--border-gold);
+}
+
+/* Cards & Vertical Dashboard Stack */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:15px;
+  margin-top:12px;
+  box-shadow:0 4px 16px rgba(0,0,0,.25);
+}
+.card-header{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  margin-bottom:10px;
+}
+.card-header h3{font-size:15px;font-weight:750;margin:0;display:flex;align-items:center;gap:7px}
+.link-btn{
+  background:var(--gold-soft);border:1px solid var(--border-gold);
+  padding:4px 10px;border-radius:999px;
+  color:var(--gold-bright);font-size:11.5px;font-weight:700;
+}
+
+/* 4-Metric Overview Grid */
+.stats-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+  margin-top:12px;
+}
+.stat-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:13px 14px;
+}
+.stat-label{
+  font-size:10.5px;font-weight:700;letter-spacing:.7px;
+  text-transform:uppercase;color:var(--muted);
+}
+.stat-value{font-size:19.5px;font-weight:850;margin:4px 0 3px;line-height:1.15}
+.stat-sub{font-size:11.5px;color:var(--muted)}
+.gold{color:var(--gold-bright)}
+.green{color:var(--green)}
+.red{color:var(--red)}
+
+/* Credit Sales Manager Summary Strip & Rows */
+.credit-strip{
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:11px;padding:9px 12px;margin-bottom:10px;
+  font-size:12.5px;font-weight:700;
+}
+.credit-row{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding:9px 0;border-bottom:1px solid var(--border);
+}
+.credit-row:last-of-type{border-bottom:0}
+.credit-name{font-size:13.5px;font-weight:700}
+.credit-meta{font-size:11.5px;color:var(--muted)}
+.credit-actions-row{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px;
+}
+
+/* AI Message Creator */
+.ai-pill-row{
+  display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;
+}
+.ai-type-btn{
+  background:var(--surface-2);border:1px solid var(--border);
+  color:var(--muted);border-radius:999px;padding:5px 11px;
+  font-size:11.5px;font-weight:700;
+}
+.ai-type-btn.active{
+  background:var(--gold-soft);border-color:var(--border-gold);color:var(--gold-bright);
+}
+.ai-preview-box{
+  width:100%;min-height:86px;
+  background:var(--surface-2);border:1px solid var(--border-gold);
+  border-radius:12px;padding:11px 12px;
+  color:var(--text);font-size:13px;line-height:1.45;
+  resize:vertical;
+}
+.ai-btn-row{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px;
+}
+
+/* Recent Sales & Low Stock Rows */
+.sale-row,.stock-item{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:9px 0;border-bottom:1px solid var(--border);
+}
+.sale-row:last-child,.stock-item:last-child{border-bottom:0;padding-bottom:0}
+.sale-row:first-child,.stock-item:first-child{padding-top:2px}
+.sale-meta,.stock-name{font-size:13.5px;font-weight:700;color:var(--text)}
+.sale-sub,.stock-desc{font-size:11.5px;color:var(--muted)}
+.sale-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.sale-amt{font-size:13.5px;font-weight:800}
+
+.badge{
+  font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;
+}
+.badge-green{background:var(--green-soft);color:var(--green);border:1px solid rgba(34,197,94,.25)}
+.badge-amber{background:var(--gold-soft);color:var(--gold-bright);border:1px solid var(--border-gold)}
+.badge-red{background:var(--red-soft);color:var(--red);border:1px solid rgba(239,68,68,.25)}
+
+/* Quick Actions Grid */
+.qa-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;
+}
+.qa-btn{
+  display:flex;align-items:center;gap:9px;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:11px 12px;
+  color:var(--text);font-size:13px;font-weight:700;
+  text-align:left;transition:.15s ease;
+}
+.qa-btn:active{transform:scale(.98)}
+.qa-btn.primary{
+  border-color:var(--border-gold);
+  background:linear-gradient(145deg,rgba(212,175,55,.16),rgba(212,175,55,.05));
+  color:var(--gold-bright);
+}
+.qa-btn svg{width:17px;height:17px;flex-shrink:0;color:var(--gold)}
+
+/* Terms & Conditions Banner Bar */
+.terms-bar{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  width:100%;margin-top:12px;
+  background:var(--surface);border:1px solid var(--border-gold);
+  border-radius:14px;padding:13px 15px;
+  color:var(--gold-bright);font-size:13px;font-weight:750;
+  text-align:left;
+}
+
+/* Store Footer inside Main Scroll */
+.store-stamp{
+  text-align:center;font-size:11.5px;color:var(--muted);
+  margin-top:16px;padding:6px 10px;line-height:1.6;
+}
+.store-stamp strong{color:var(--gold-bright)}
+
+/* Forms & Buttons */
+.row{display:flex;gap:9px;align-items:center}
+.row>*{flex:1;min-width:0}
+.field{margin:10px 0}
+.field label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px}
+input,select,textarea{
+  width:100%;border:1px solid var(--border);border-radius:11px;
+  padding:11px 12px;background:var(--surface-2);color:var(--text);
+  font:inherit;min-width:0;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+button{cursor:pointer;font:inherit}
+.btn{
+  border:1px solid var(--border);border-radius:11px;
+  padding:10px 13px;font-weight:750;
+  background:var(--surface-2);color:var(--text);
+}
+.btn.goldbtn{background:var(--gold);color:#17130d;border-color:var(--gold)}
+.btn.light{background:var(--surface-2);color:var(--text);border-color:var(--border)}
+.btn.greenbtn{background:var(--green-soft);color:var(--green);border-color:rgba(34,197,94,.3)}
+.btn.red{background:var(--red-soft);color:var(--red);border-color:rgba(239,68,68,.3)}
+.btn.small{padding:6px 10px;font-size:12px}
+.btn.tiny{padding:5px 8px;font-size:11px}
+.btn.full{width:100%}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:8px 0 0}
+.empty{text-align:center;padding:22px 10px;color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+
+/* Tables */
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--border);white-space:nowrap}
+th{color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.6px}
+.right{text-align:right}
+
+/* Receipt Line Items & Summary */
+.itemrow{display:grid;grid-template-columns:1.5fr .55fr .8fr 34px;gap:6px;margin:7px 0}
+.itemrow input{padding:9px 8px}
+.itemrow button{border:1px solid rgba(239,68,68,.3);border-radius:9px;background:var(--red-soft);color:var(--red);font-weight:800}
+.totalbox{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px;margin:10px 0}
+.total-line{display:flex;justify-content:space-between;margin:6px 0;font-size:13.5px}
+.total-line.final{font-size:18px;font-weight:900;border-top:1px solid var(--border);padding-top:10px;color:var(--gold-bright)}
+
+/* Printable Paper Receipt */
+.receipt-paper{
+  background:#fff;color:#17130f;padding:22px;max-width:440px;margin:12px auto;
+  border-radius:8px;border:1px dashed #c9b78e;
+}
+.receipt-paper h2{text-align:center;margin:0;color:#17130f}
+.receipt-paper .tag{text-align:center;color:#9b7026;font-size:11px;letter-spacing:2px;font-weight:700}
+.receipt-paper table{font-size:12px;color:#17130f}
+.receipt-paper th,.receipt-paper td{padding:7px 4px;border-bottom:1px solid #e5dec9;color:#17130f}
+.receipt-paper .total-line{color:#17130f}
+.receipt-paper .total-line.final{color:#17130f;border-top:1px solid #ccc}
+.receipt-paper .terms-note{font-size:10.5px;color:#4a4339;border-top:1px dashed #ccc;padding-top:8px;margin-top:8px;line-height:1.4}
+.receipt-paper .foot{text-align:center;border-top:1px solid #ddd;padding-top:10px;margin-top:10px;font-size:12px}
+
+/* Modal for Terms & Conditions */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:50;
+  background:rgba(0,0,0,.78);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:16px;
+}
+.modal-backdrop.open{display:flex}
+.modal-box{
+  background:var(--surface);border:1px solid var(--border-gold);
+  border-radius:18px;max-width:520px;width:100%;max-height:86vh;overflow:auto;
+  padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.6);
+}
+.modal-box h3{margin:0 0 10px;color:var(--gold-bright);font-size:17px}
+.terms-list{padding-left:18px;margin:8px 0 14px;font-size:13px;line-height:1.55;color:var(--text)}
+.terms-list li{margin-bottom:7px}
+
+/* Fixed Bottom Navigation Bar */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:30;
+  background:rgba(20,18,14,.97);
+  backdrop-filter:blur(14px);
+  border-top:1px solid var(--border);
+  padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+}
+.bottom-nav-inner{
+  max-width:960px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(9,minmax(60px,1fr));
+  gap:4px;overflow-x:auto;scrollbar-width:none;
+}
+.bottom-nav-inner::-webkit-scrollbar{display:none}
+.nav-btn{
+  background:transparent;border:1px solid transparent;
+  border-radius:11px;padding:7px 3px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  color:var(--muted);font-size:9.5px;font-weight:650;white-space:nowrap;
+  transition:.15s ease;
+}
+.nav-btn svg{width:17px;height:17px;stroke-width:2}
+.nav-btn.active{
+  background:var(--gold-soft);
+  border-color:var(--border-gold);
+  color:var(--gold-bright);
+  font-weight:800;
+}
+
+@media(min-width:720px){
+  .hero-banner-img{height:210px}
+  .stats-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .two{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}
+  .itemrow{grid-template-columns:2fr .6fr .8fr 36px}
+}
+@media print{
+  body{background:#fff;color:#000}
+  .hero-header,.bottom-nav,.no-print,.modal-backdrop{display:none!important}
+  main{padding:0;max-width:none}
+  .page{display:none!important}
+  #printArea{display:block!important}
+  .receipt-paper{border:0;max-width:none;padding:10mm;margin:0}
+}
+
+/* Credit Highlight Alert & Deadline Badges */
+.credit-row.alert-overdue{
+  background:linear-gradient(90deg, rgba(239,68,68,.16), rgba(239,68,68,.03));
+  border-left:3px solid var(--red);
+  padding-left:10px;padding-right:8px;border-radius:10px;
+}
+.credit-row.alert-due-soon{
+  background:linear-gradient(90deg, rgba(212,175,55,.16), rgba(212,175,55,.03));
+  border-left:3px solid var(--gold);
+  padding-left:10px;padding-right:8px;border-radius:10px;
+}
+.credit-row.alert-pinned{
+  outline:1px solid var(--border-gold);
+  background:rgba(212,175,55,.08);
+  padding-left:10px;padding-right:8px;border-radius:10px;
+}
+tr.row-overdue td{background:rgba(239,68,68,.09)}
+tr.row-due-soon td{background:rgba(212,175,55,.08)}
+tr.row-pinned td:first-child{border-left:3px solid var(--gold)}
+.deadline-banner{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);
+  border-radius:11px;padding:9px 12px;margin-bottom:10px;font-size:12px;
+}
+.deadline-banner.amber{
+  background:rgba(212,175,55,.12);border-color:var(--border-gold);
+}
+
 </style>
 </head>
 <body>
-<header>
- <div class="brand"><div class="mark">KS</div><div><h1>Kanish Suf Cosmetics</h1><small>YOUR SKIN, OUR PASSION</small></div></div>
- <nav id="nav">
-  <button class="active" data-page="home">Overview</button><button data-page="sales">New Sale</button><button data-page="receipts">Receipts</button><button data-page="customers">Customers</button><button data-page="stock">Stock</button><button data-page="expenses">Expenses</button><button data-page="reports">Reports</button><button data-page="settings">Backup & Settings</button>
- </nav>
-</header>
-<main>
-<section id="home" class="page active">
- <div class="between"><h2 class="section-title">Business overview</h2><span class="pill" id="todayLabel"></span></div>
- <div class="grid">
-  <div class="card"><div class="stat">Today's sales</div><div class="amount gold" id="todaySales">UGX 0</div></div>
-  <div class="card"><div class="stat">Amount received</div><div class="amount" id="todayPaid">UGX 0</div></div>
-  <div class="card"><div class="stat">Outstanding balances</div><div class="amount danger" id="outstanding">UGX 0</div></div>
-  <div class="card"><div class="stat">Receipts issued</div><div class="amount" id="receiptCount">0</div></div>
- </div>
- <div class="two"><div class="card"><div class="between"><b>Recent sales</b><button class="btn light small" onclick="showPage('receipts')">View all</button></div><div id="recentSales" class="hint">No sales yet.</div></div>
- <div class="card"><b>Quick actions</b><div class="actions" style="margin-top:12px"><button class="btn goldbtn" onclick="showPage('sales')">＋ New receipt</button><button class="btn light" onclick="showPage('stock')">Manage stock</button><button class="btn light" onclick="showPage('expenses')">Add expense</button><button class="btn light" onclick="showPage('settings')">Back up data</button></div><p class="hint">Your records are stored on this device. Export a backup regularly and keep a copy in Google Drive.</p></div></div>
- <div class="card"><b>Low stock alerts</b><div id="lowStock" class="hint" style="margin-top:8px">No stock items recorded.</div></div>
-</section>
 
-<section id="sales" class="page">
- <h2 class="section-title">Create a receipt</h2>
- <div class="two">
- <div class="card">
-  <div class="row"><div class="field"><label>Receipt number</label><input id="receiptNo" readonly></div><div class="field"><label>Date</label><input id="saleDate" type="date"></div></div>
-  <div class="field"><label>Customer name</label><input id="saleCustomer" list="customerOptions" placeholder="Walk-in customer"></div>
-  <datalist id="customerOptions"></datalist>
-  <div class="row"><div class="field"><label>Phone number</label><input id="salePhone" placeholder="07..."></div><div class="field"><label>Payment method</label><select id="saleMethod"><option>Cash</option><option>MTN Mobile Money</option><option>Airtel Money</option><option>Bank</option><option>Card</option><option>Credit</option><option>Other</option></select></div></div>
-  <div class="between"><b>Items sold</b><button class="btn light small" onclick="addItem()">＋ Add item</button></div>
-  <div id="saleItems"></div>
-  <div class="row"><div class="field"><label>Discount (UGX)</label><input id="saleDiscount" type="number" min="0" value="0" oninput="calcSale()"></div><div class="field"><label>Amount paid (UGX)</label><input id="salePaid" type="number" min="0" value="0" oninput="calcSale()"></div></div>
-  <div class="field"><label>Notes</label><input id="saleNotes" placeholder="Optional note"></div>
- </div>
- <div class="card">
-  <b>Receipt summary</b><div class="totalbox" style="margin-top:12px">
-   <div class="total-line"><span>Subtotal</span><b id="subtotal">UGX 0</b></div><div class="total-line"><span>Discount</span><b id="discountView">UGX 0</b></div>
-   <div class="total-line final"><span>Total</span><span id="totalView">UGX 0</span></div>
-   <div class="total-line"><span>Paid</span><b id="paidView">UGX 0</b></div><div class="total-line"><span>Balance</span><b id="balanceView">UGX 0</b></div>
+<!-- TOP BRAND BANNER HEADER -->
+<header class="hero-header">
+  <div class="hero-banner-wrap">
+    <img src="brand-banner.jpg" alt="Kanish Suf Cosmetics — Your Skin, Our Passion" class="hero-banner-img">
+    <div class="hero-overlay">
+      <div class="hero-top-row">
+        <div class="status-pill" id="syncStatus">
+          <span class="status-dot"></span>
+          <span>Local business records</span>
+        </div>
+      </div>
+      <div class="hero-bottom-bar">
+        <span class="hero-sub" id="headerSubText">KANISH SUF COSMETICS &middot; BUSINESS BOOK</span>
+      </div>
+    </div>
   </div>
-  <p class="hint">Save the sale to create a numbered receipt and update stock quantities where matching stock items exist.</p>
-  <button class="btn goldbtn full" onclick="saveSale()">Save sale & create receipt</button>
-  <p id="saleMsg" class="hint"></p>
- </div></div>
-</section>
+</header>
 
-<section id="receipts" class="page">
- <div class="between"><h2 class="section-title">Receipt history</h2><button class="btn goldbtn small" onclick="showPage('sales')">＋ New</button></div>
- <div class="card"><input id="receiptSearch" placeholder="Search receipt, customer or phone..." oninput="renderReceipts()"></div>
- <div class="card tablewrap"><table><thead><tr><th>Receipt</th><th>Date</th><th>Customer</th><th>Total</th><th>Balance</th><th></th></tr></thead><tbody id="receiptRows"></tbody></table><div id="receiptEmpty" class="empty">No receipts saved yet.</div></div>
- <div id="receiptDetail" class="card hidden"></div>
-</section>
-<section id="customers" class="page">
- <h2 class="section-title">Customer book</h2>
- <div class="card"><div class="row"><div class="field"><label>Customer name</label><input id="custName" placeholder="Customer name"></div><div class="field"><label>Phone</label><input id="custPhone" placeholder="Phone number"></div></div><button class="btn goldbtn" onclick="addCustomer()">Save customer</button></div>
- <div class="card tablewrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Purchases</th><th>Total spent</th></tr></thead><tbody id="customerRows"></tbody></table><div id="customerEmpty" class="empty">No customers saved yet.</div></div>
-</section>
+<main>
+  <!-- OVERVIEW PAGE (Vertical Dashboard) -->
+  <section id="home" class="page active">
+    <div class="between">
+      <h2 class="section-title">Business overview</h2>
+      <span class="date-pill" id="todayLabel"></span>
+    </div>
 
-<section id="stock" class="page">
- <h2 class="section-title">Product & stock manager</h2>
- <div class="card"><div class="row"><div class="field"><label>Product name</label><input id="stockName" placeholder="e.g. Kojie-san soap"></div><div class="field"><label>SKU / code</label><input id="stockSku" placeholder="Optional"></div></div>
- <div class="row"><div class="field"><label>Buying cost (UGX)</label><input id="stockCost" type="number" min="0"></div><div class="field"><label>Selling price (UGX)</label><input id="stockPrice" type="number" min="0"></div><div class="field"><label>Quantity</label><input id="stockQty" type="number" min="0"></div></div><button class="btn goldbtn" onclick="addStock()">Add product</button></div>
- <div class="card tablewrap"><table><thead><tr><th>Product</th><th>In stock</th><th>Cost</th><th>Price</th><th>Action</th></tr></thead><tbody id="stockRows"></tbody></table><div id="stockEmpty" class="empty">No products recorded yet.</div></div>
-</section>
+    <!-- 4 Key Metric Cards -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Today's sales</div>
+        <div class="stat-value gold" id="todaySales">UGX 0</div>
+        <div class="stat-sub green" id="todayOrderCount">+0 orders today</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Amount received</div>
+        <div class="stat-value" id="todayPaid">UGX 0</div>
+        <div class="stat-sub">Cash &amp; Mobile Money</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Outstanding balances</div>
+        <div class="stat-value red" id="outstanding">UGX 0</div>
+        <div class="stat-sub" id="unpaidCount">0 pending credit sales</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Receipts issued</div>
+        <div class="stat-value" id="receiptCount">0</div>
+        <div class="stat-sub">Total saved records</div>
+      </div>
+    </div>
 
-<section id="expenses" class="page">
- <h2 class="section-title">Business expenses</h2>
- <div class="card"><div class="row"><div class="field"><label>Description</label><input id="expDesc" placeholder="Transport, rent, delivery..."></div><div class="field"><label>Amount (UGX)</label><input id="expAmount" type="number" min="0"></div></div><div class="row"><div class="field"><label>Date</label><input id="expDate" type="date"></div><div class="field"><label>Category</label><select id="expCategory"><option>Transport</option><option>Rent</option><option>Stock purchase</option><option>Utilities</option><option>Marketing</option><option>Delivery</option><option>Other</option></select></div></div><button class="btn goldbtn" onclick="addExpense()">Save expense</button></div>
- <div class="card tablewrap"><table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Amount</th><th></th></tr></thead><tbody id="expenseRows"></tbody></table><div id="expenseEmpty" class="empty">No expenses recorded yet.</div></div>
-</section>
+    <!-- CREDIT SALES MANAGER CARD -->
+    <div class="card">
+      <div class="card-header">
+        <h3>Credit Sales Manager</h3>
+        <button class="link-btn" onclick="showPage('credit')">View Credit Book &rarr;</button>
+      </div>
+      <div class="credit-strip">
+        <span>Total Outstanding: <span class="red" id="dashCreditTotal">UGX 0</span></span>
+        <span class="muted" id="dashCreditMeta">0 Debtors</span>
+      </div>
+      <div id="dashDeadlineAlertBanner"></div>
+      <div id="dashCreditList" class="hint">No active credit balances.</div>
+      <div class="credit-actions-row">
+        <button class="btn small goldbtn" onclick="startCreditSale()">+ Credit Sale</button>
+        <button class="btn small light" onclick="showPage('credit')">Collect Pay</button>
+        <button class="btn small light" onclick="showPage('reports')">Aging Report</button>
+      </div>
+    </div>
 
-<section id="reports" class="page">
- <h2 class="section-title">Business reports</h2>
- <div class="card"><div class="row"><div class="field"><label>From</label><input id="reportFrom" type="date" onchange="renderReports()"></div><div class="field"><label>To</label><input id="reportTo" type="date" onchange="renderReports()"></div></div></div>
- <div class="grid">
-  <div class="card"><div class="stat">Sales</div><div class="amount gold" id="rSales">UGX 0</div></div>
-  <div class="card"><div class="stat">Collected</div><div class="amount" id="rPaid">UGX 0</div></div>
-  <div class="card"><div class="stat">Outstanding</div><div class="amount danger" id="rBalance">UGX 0</div></div>
-  <div class="card"><div class="stat">Expenses</div><div class="amount" id="rExpenses">UGX 0</div></div>
- </div>
- <div class="card"><div class="between"><b>Estimated gross profit</b><b id="rProfit" class="amount success">UGX 0</b></div><p class="hint">Estimate uses recorded product buying costs for items matched to stock. Items without a cost record are excluded. This is not an audited accounting statement.</p></div>
- <div class="card"><b>Export reports</b><div class="actions" style="margin-top:10px"><button class="btn light" onclick="exportCSV()">Download sales CSV</button><button class="btn light" onclick="window.print()">Print this report</button></div></div>
-</section>
+    <!-- AI MESSAGE CREATOR CARD -->
+    <div class="card">
+      <div class="card-header">
+        <h3>AI Message Creator</h3>
+        <span class="badge badge-amber">&#10024; Smart Copy</span>
+      </div>
+      <div class="ai-pill-row" id="aiTypeRow">
+        <button type="button" class="ai-type-btn active" data-type="reminder" onclick="selectAiType('reminder')">Payment Reminder</button>
+        <button type="button" class="ai-type-btn" data-type="restock" onclick="selectAiType('restock')">New Stock Alert</button>
+        <button type="button" class="ai-type-btn" data-type="promo" onclick="selectAiType('promo')">Special Offer</button>
+        <button type="button" class="ai-type-btn" data-type="thanks" onclick="selectAiType('thanks')">Thank You</button>
+      </div>
+      <div class="row" style="margin-bottom:8px">
+        <select id="aiCustomerSelect" onchange="generateAiMessage()">
+          <option value="">Select customer or debtor...</option>
+        </select>
+      </div>
+      <textarea id="aiMessageBox" class="ai-preview-box" rows="3"></textarea>
+      <div class="ai-btn-row">
+        <button type="button" class="btn small light" onclick="generateAiMessage(true)">&#8635; Regenerate</button>
+        <button type="button" class="btn small greenbtn" onclick="sendAiWhatsApp()">WhatsApp Business</button>
+        <button type="button" class="btn small light" onclick="copyAiMessage()">Copy SMS</button>
+      </div>
+    </div>
 
-<section id="settings" class="page">
- <h2 class="section-title">Backup & settings</h2>
- <div class="card"><b>Business details</b><div class="field"><label>Business name</label><input id="bizName" value="Kanish Suf Cosmetics"></div><div class="field"><label>Phone number</label><input id="bizPhone" value="0742 350513"></div><div class="field"><label>Tagline</label><input id="bizTag" value="Your Skin, Our Passion"></div><div class="field"><label>Location</label><input id="bizLocation" value="Busia & Jinja"></div><button class="btn goldbtn" onclick="saveSettings()">Save business details</button></div>
- <div class="card"><b>Protect your business records</b><p class="hint">Your data stays in this browser on this phone. Backups are not automatic and do not sync by themselves. Export a backup often, then save it in Google Drive or another safe place.</p><div class="actions"><button class="btn goldbtn" onclick="backupData()">Download full backup</button><button class="btn light" onclick="document.getElementById('restoreFile').click()">Restore from backup</button><input id="restoreFile" class="hidden" type="file" accept=".json,application/json" onchange="restoreData(event)"></div><p id="backupMsg" class="hint"></p></div>
- <div class="card"><b>Install on Android</b><p class="hint">When this app is hosted on a secure website, open it in Chrome, tap the three dots, then choose “Install app” or “Add to Home screen”. The app works offline after it has been installed and opened once. Keep your backup file separately.</p><button class="btn light" onclick="installApp()" id="installBtn">Install app</button><p class="hint" id="installMsg"></p></div>
- <div class="card"><b>Danger zone</b><p class="hint">This permanently clears all records from this browser. Export a backup first.</p><button class="btn red" onclick="clearAll()">Clear all app data</button></div>
-</section>
-<div id="printArea" class="hidden"></div>
+    <!-- QUICK ACTIONS CARD -->
+    <div class="card">
+      <div class="card-header">
+        <h3>Quick actions</h3>
+      </div>
+      <div class="qa-grid">
+        <button class="qa-btn primary" onclick="showPage('sales')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+          <span>New receipt</span>
+        </button>
+        <button class="qa-btn" onclick="showPage('stock')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <span>Manage stock</span>
+        </button>
+        <button class="qa-btn" onclick="showPage('expenses')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Add expense</span>
+        </button>
+        <button class="qa-btn" onclick="showPage('settings')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Back up data</span>
+        </button>
+      </div>
+      <p class="hint" id="lastBackupLabel">Records stay on this device. Export a backup regularly to Google Drive.</p>
+    </div>
+
+    <!-- RECENT SALES CARD -->
+    <div class="card">
+      <div class="card-header">
+        <h3>Recent sales</h3>
+        <button class="link-btn" onclick="showPage('receipts')">View all &rarr;</button>
+      </div>
+      <div id="recentSales" class="hint">No sales yet.</div>
+    </div>
+
+    <!-- LOW STOCK ALERTS CARD -->
+    <div class="card">
+      <div class="card-header">
+        <h3>Low stock alerts</h3>
+        <button class="link-btn" onclick="showPage('stock')">View stock &rarr;</button>
+      </div>
+      <div id="lowStock" class="hint">No stock items recorded.</div>
+    </div>
+
+    <!-- TERMS & CONDITIONS BAR -->
+    <button type="button" class="terms-bar" onclick="openTermsModal()">
+      <span>&#128220; Sales &amp; Credit Terms &amp; Conditions &middot; Return Policy</span>
+      <span>&rsaquo;</span>
+    </button>
+
+    <!-- STORE INFO FOOTER -->
+    <div class="store-stamp" id="storeStamp">
+      <strong>Kanish Suf Cosmetics</strong> &middot; Your Skin, Our Passion<br>
+      Tel: 0742 350513 / 0786 322661 &middot; Busia &amp; Jinja
+    </div>
+  </section>
+
+  <!-- CREDIT BOOK PAGE -->
+  <section id="credit" class="page">
+    <div class="between">
+      <h2 class="section-title">Credit Sales Manager</h2>
+      <button class="btn goldbtn small" onclick="startCreditSale()">+ Credit Sale</button>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Unpaid Credit</div>
+        <div class="stat-value red" id="cbTotalUnpaid">UGX 0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Open Credit Accounts</div>
+        <div class="stat-value gold" id="cbAccountCount">0</div>
+      </div>
+    </div>
+    <div class="card tablewrap">
+      <table>
+        <thead><tr><th>Receipt</th><th>Customer</th><th>Due Date</th><th>Total</th><th>Balance</th><th>Actions</th></tr></thead>
+        <tbody id="creditRows"></tbody>
+      </table>
+      <div id="creditEmpty" class="empty">No unpaid credit sales. All accounts are settled!</div>
+    </div>
+  </section>
+
+  <!-- NEW SALE PAGE -->
+  <section id="sales" class="page">
+    <h2 class="section-title">Create a receipt</h2>
+    <div class="two">
+      <div class="card">
+        <div class="row">
+          <div class="field"><label>Receipt number</label><input id="receiptNo" readonly></div>
+          <div class="field"><label>Date</label><input id="saleDate" type="date"></div>
+        </div>
+        <div class="field"><label>Customer name</label><input id="saleCustomer" list="customerOptions" placeholder="Walk-in customer"></div>
+        <datalist id="customerOptions"></datalist>
+        <div class="row">
+          <div class="field">
+            <div class="between" style="margin-bottom:5px">
+              <label style="margin:0">Phone number</label>
+              <button type="button" class="btn tiny light" onclick="pickContactFor('sale')">Contacts</button>
+            </div>
+            <input id="salePhone" placeholder="07...">
+          </div>
+          <div class="field">
+            <label>Payment method</label>
+            <select id="saleMethod" onchange="toggleDueDate()">
+              <option>Cash</option>
+              <option>MTN Mobile Money</option>
+              <option>Airtel Money</option>
+              <option>Bank</option>
+              <option>Card</option>
+              <option>Credit</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" id="dueDateWrap">
+          <label>Credit deadline / due date (if balance remains)</label>
+          <input id="saleDueDate" type="date">
+          <div class="actions" style="margin-top:6px">
+            <button type="button" class="btn tiny light" onclick="setSaleDeadline(0)">Today</button>
+            <button type="button" class="btn tiny light" onclick="setSaleDeadline(3)">+3 Days</button>
+            <button type="button" class="btn tiny light" onclick="setSaleDeadline(7)">+7 Days</button>
+            <button type="button" class="btn tiny light" onclick="setSaleDeadline(14)">+14 Days</button>
+            <button type="button" class="btn tiny light" onclick="setSaleDeadline(30)">+30 Days</button>
+          </div>
+          <label style="margin-top:10px;display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;color:var(--gold-bright);cursor:pointer">
+            <input type="checkbox" id="saleHighlightAlert" style="width:auto">
+            <span>Highlight alert on dashboard for easy remembering</span>
+          </label>
+        </div>
+        <div class="between" style="margin-top:12px">
+          <b>Items sold</b>
+          <button class="btn light small" onclick="addItem()">+ Add item</button>
+        </div>
+        <datalist id="stockOptions"></datalist>
+        <div id="saleItems"></div>
+        <div class="row">
+          <div class="field"><label>Discount (UGX)</label><input id="saleDiscount" type="number" min="0" value="0" oninput="calcSale()"></div>
+          <div class="field"><label>Amount paid (UGX)</label><input id="salePaid" type="number" min="0" value="0" oninput="calcSale()"></div>
+        </div>
+        <div class="field"><label>Notes</label><input id="saleNotes" placeholder="Optional note"></div>
+      </div>
+
+      <div class="card">
+        <b>Receipt summary</b>
+        <div class="totalbox">
+          <div class="total-line"><span>Subtotal</span><b id="subtotal">UGX 0</b></div>
+          <div class="total-line"><span>Discount</span><b id="discountView">UGX 0</b></div>
+          <div class="total-line final"><span>Total</span><span id="totalView">UGX 0</span></div>
+          <div class="total-line"><span>Paid</span><b id="paidView">UGX 0</b></div>
+          <div class="total-line"><span>Balance</span><b id="balanceView">UGX 0</b></div>
+        </div>
+        <p class="hint">Receipt footer automatically prints your active Sales &amp; Credit Terms summary.</p>
+        <button class="btn goldbtn full" style="margin-top:12px" onclick="saveSale()">Save sale &amp; create receipt</button>
+        <p id="saleMsg" class="hint"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECEIPTS PAGE -->
+  <section id="receipts" class="page">
+    <div class="between">
+      <h2 class="section-title">Receipt history</h2>
+      <button class="btn goldbtn small" onclick="showPage('sales')">+ New</button>
+    </div>
+    <div class="card"><input id="receiptSearch" placeholder="Search receipt, customer or phone..." oninput="renderReceipts()"></div>
+    <div class="card tablewrap">
+      <table>
+        <thead><tr><th>Receipt</th><th>Date</th><th>Customer</th><th>Total</th><th>Balance</th><th></th></tr></thead>
+        <tbody id="receiptRows"></tbody>
+      </table>
+      <div id="receiptEmpty" class="empty">No receipts saved yet.</div>
+    </div>
+    <div id="receiptDetail" class="card hidden"></div>
+  </section>
+
+  <!-- CUSTOMERS PAGE -->
+  <section id="customers" class="page">
+    <h2 class="section-title">Customer book</h2>
+    <div class="card">
+      <div class="row">
+        <div class="field"><label>Customer name</label><input id="custName" placeholder="Customer name"></div>
+        <div class="field">
+          <div class="between" style="margin-bottom:5px">
+            <label style="margin:0">Phone</label>
+            <button type="button" class="btn tiny light" onclick="pickContactFor('customer')">Contacts</button>
+          </div>
+          <input id="custPhone" placeholder="Phone number">
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn goldbtn" onclick="addCustomer()">Save customer</button>
+        <button type="button" class="btn light" onclick="pickContactFor('customer')">Pick from Phone Contacts</button>
+      </div>
+      <p id="contactPickerHint" class="hint">Tap “Contacts” to choose directly from your phone contacts list.</p>
+    </div>
+    <div class="card tablewrap">
+      <table>
+        <thead><tr><th>Name</th><th>Phone</th><th>Purchases</th><th>Total spent</th></tr></thead>
+        <tbody id="customerRows"></tbody>
+      </table>
+      <div id="customerEmpty" class="empty">No customers saved yet.</div>
+    </div>
+  </section>
+
+  <!-- STOCK PAGE -->
+  <section id="stock" class="page">
+    <h2 class="section-title">Product &amp; stock manager</h2>
+    <div class="card">
+      <div class="row">
+        <div class="field"><label>Product name</label><input id="stockName" placeholder="e.g. Vaseline Cocoa Radiant Body Oil"></div>
+        <div class="field"><label>SKU / code</label><input id="stockSku" placeholder="Optional"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Buying cost (UGX)</label><input id="stockCost" type="number" min="0"></div>
+        <div class="field"><label>Selling price (UGX)</label><input id="stockPrice" type="number" min="0"></div>
+        <div class="field"><label>Quantity</label><input id="stockQty" type="number" min="0"></div>
+      </div>
+      <button class="btn goldbtn" onclick="addStock()">Add product</button>
+    </div>
+    <div class="card tablewrap">
+      <table>
+        <thead><tr><th>Product</th><th>In stock</th><th>Cost</th><th>Price</th><th>Action</th></tr></thead>
+        <tbody id="stockRows"></tbody>
+      </table>
+      <div id="stockEmpty" class="empty">No products recorded yet.</div>
+    </div>
+  </section>
+
+  <!-- EXPENSES PAGE -->
+  <section id="expenses" class="page">
+    <h2 class="section-title">Business expenses</h2>
+    <div class="card">
+      <div class="row">
+        <div class="field"><label>Description</label><input id="expDesc" placeholder="Transport, rent, delivery..."></div>
+        <div class="field"><label>Amount (UGX)</label><input id="expAmount" type="number" min="0"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Date</label><input id="expDate" type="date"></div>
+        <div class="field">
+          <label>Category</label>
+          <select id="expCategory">
+            <option>Transport</option>
+            <option>Rent</option>
+            <option>Stock purchase</option>
+            <option>Utilities</option>
+            <option>Marketing</option>
+            <option>Delivery</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn goldbtn" onclick="addExpense()">Save expense</button>
+    </div>
+    <div class="card tablewrap">
+      <table>
+        <thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Amount</th><th></th></tr></thead>
+        <tbody id="expenseRows"></tbody>
+      </table>
+      <div id="expenseEmpty" class="empty">No expenses recorded yet.</div>
+    </div>
+  </section>
+
+  <!-- REPORTS PAGE -->
+  <section id="reports" class="page">
+    <h2 class="section-title">Business reports</h2>
+    <div class="card">
+      <div class="row">
+        <div class="field"><label>From</label><input id="reportFrom" type="date" onchange="renderReports()"></div>
+        <div class="field"><label>To</label><input id="reportTo" type="date" onchange="renderReports()"></div>
+      </div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-label">Sales</div><div class="stat-value gold" id="rSales">UGX 0</div></div>
+      <div class="stat-card"><div class="stat-label">Collected</div><div class="stat-value" id="rPaid">UGX 0</div></div>
+      <div class="stat-card"><div class="stat-label">Outstanding</div><div class="stat-value red" id="rBalance">UGX 0</div></div>
+      <div class="stat-card"><div class="stat-label">Expenses</div><div class="stat-value" id="rExpenses">UGX 0</div></div>
+    </div>
+    <div class="card">
+      <div class="between"><b>Estimated gross profit</b><b id="rProfit" class="stat-value green" style="margin:0">UGX 0</b></div>
+      <p class="hint">Estimate uses recorded product buying costs for items matched to stock minus recorded expenses.</p>
+    </div>
+    <div class="card">
+      <b>Export reports</b>
+      <div class="actions" style="margin-top:10px">
+        <button class="btn light" onclick="exportCSV()">Download sales CSV</button>
+        <button class="btn light" onclick="window.print()">Print this report</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTINGS PAGE -->
+  <section id="settings" class="page">
+    <h2 class="section-title">Backup &amp; settings</h2>
+    <div class="card">
+      <b>Business details</b>
+      <div class="field"><label>Business name</label><input id="bizName" value="Kanish Suf Cosmetics"></div>
+      <div class="field"><label>Phone numbers</label><input id="bizPhone" value="0742 350513 / 0786 322661"></div>
+      <div class="field"><label>Tagline</label><input id="bizTag" value="Your Skin, Our Passion"></div>
+      <div class="field"><label>Location</label><input id="bizLocation" value="Busia & Jinja"></div>
+      <div class="field"><label>Sales &amp; Credit Terms (printed on receipts &amp; shown in Terms modal)</label>
+        <textarea id="bizTerms" rows="4"></textarea>
+      </div>
+      <button class="btn goldbtn" onclick="saveSettings()">Save business details</button>
+    </div>
+    <div class="card">
+      <b>Protect your business records</b>
+      <p class="hint">Your data stays locally in this browser on your phone. Export a backup often and save it to Google Drive.</p>
+      <div class="actions" style="margin-top:10px">
+        <button class="btn goldbtn" onclick="backupData()">Download full backup</button>
+        <button class="btn light" onclick="document.getElementById('restoreFile').click()">Restore from backup</button>
+        <input id="restoreFile" class="hidden" type="file" accept=".json,application/json" onchange="restoreData(event)">
+      </div>
+      <p id="backupMsg" class="hint"></p>
+    </div>
+    <div class="card">
+      <b>Install on Android</b>
+      <p class="hint">Open your GitHub Pages URL in Chrome, tap the three dots menu, and choose “Install app” or “Add to Home screen” for offline use.</p>
+      <button class="btn light" style="margin-top:8px" onclick="installApp()" id="installBtn">Install app</button>
+      <p class="hint" id="installMsg"></p>
+    </div>
+    <div class="card">
+      <b>Danger zone</b>
+      <p class="hint">Permanently clears all records from this browser. Export a backup first.</p>
+      <button class="btn red" style="margin-top:8px" onclick="clearAll()">Clear all app data</button>
+    </div>
+  </section>
+
+  <div id="printArea" class="hidden"></div>
 </main>
-<footer>Kanish Suf Cosmetics · Your Skin, Our Passion</footer>
+
+<!-- TERMS & CONDITIONS MODAL -->
+<div class="modal-backdrop" id="termsModal" onclick="if(event.target===this)closeTermsModal()">
+  <div class="modal-box">
+    <div class="between">
+      <h3>Sales &amp; Credit Terms &amp; Conditions</h3>
+      <button class="btn tiny light" onclick="closeTermsModal()">Close</button>
+    </div>
+    <div id="termsModalBody" style="margin-top:10px;font-size:13.5px;line-height:1.6"></div>
+    <div class="field" style="margin-top:10px">
+      <label>Send Terms to Customer via WhatsApp Business (optional phone)</label>
+      <input id="termsRecipientPhone" placeholder="e.g. 0772... or leave blank to choose contact">
+    </div>
+    <div class="actions" style="margin-top:12px">
+      <button class="btn greenbtn small" onclick="shareTerms()">Send on WhatsApp Business</button>
+      <button class="btn light small" onclick="copyTerms()">Copy Terms</button>
+      <button class="btn light small" onclick="closeTermsModal();showPage('settings')">Edit Terms</button>
+    </div>
+  </div>
+</div>
+
+<!-- FIXED BOTTOM NAVIGATION BAR -->
+<nav class="bottom-nav" id="nav" aria-label="Primary Navigation">
+  <div class="bottom-nav-inner">
+    <button class="nav-btn active" data-page="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Overview</span>
+    </button>
+    <button class="nav-btn" data-page="sales">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <span>New Sale</span>
+    </button>
+    <button class="nav-btn" data-page="receipts">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+      <span>Receipts</span>
+    </button>
+    <button class="nav-btn" data-page="customers">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Customers</span>
+    </button>
+    <button class="nav-btn" data-page="credit">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <span>Credit Book</span>
+    </button>
+    <button class="nav-btn" data-page="stock">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+      <span>Stock</span>
+    </button>
+    <button class="nav-btn" data-page="expenses">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <span>Expenses</span>
+    </button>
+    <button class="nav-btn" data-page="reports">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>Reports</span>
+    </button>
+    <button class="nav-btn" data-page="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Settings</span>
+    </button>
+  </div>
+</nav>
+
 <script>
 const KEY='ksc_business_book_v2';
-let db={receipts:[],customers:[],stock:[],expenses:[],settings:{name:'Kanish Suf Cosmetics',phone:'0742 350513',tag:'Your Skin, Our Passion',location:'Busia & Jinja'},next:1};
+const DEFAULT_TERMS = [
+  "1. Goods once sold and opened/unsealed are not returnable for hygiene & safety reasons.",
+  "2. Exchanges are accepted within 48 hours only for unopened, sealed items with an original receipt.",
+  "3. Approved credit balances must be settled on or before the agreed due date via Cash or Mobile Money (0742 350513 / 0786 322661).",
+  "4. Inspect all cosmetics, oils, and creams at the time of purchase or delivery."
+].join("\n");
+
+let db={
+  receipts:[],
+  customers:[],
+  stock:[],
+  expenses:[],
+  settings:{
+    name:'Kanish Suf Cosmetics',
+    phone:'0742 350513 / 0786 322661',
+    tag:'Your Skin, Our Passion',
+    location:'Busia & Jinja',
+    terms:DEFAULT_TERMS
+  },
+  next:1,
+  lastBackup:null
+};
 let deferredInstall=null;
 let editingReceiptId=null;
+let currentAiType='reminder';
+let aiVariantIdx=0;
+
 const $=id=>document.getElementById(id);
-const money=n=>'UGX '+Number(n||0).toLocaleString('en-UG');
+function cleanUgx(n){
+  const v=Number(n||0);
+  if(!Number.isFinite(v)||Math.abs(v)<0.5)return 0;
+  return Math.round(v);
+}
+const money=n=>'UGX '+cleanUgx(n).toLocaleString('en-UG');
 const today=()=>new Date().toISOString().slice(0,10);
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)db={...db,...x}}catch(e){}}
-function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
-function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='sales'&&!editingReceiptId)newSale();if(id==='reports')renderReports();window.scrollTo(0,0)}
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-function newSale(){editingReceiptId=null;$('salePaid').disabled=false;const saveBtn=document.querySelector('#sales button[onclick="saveSale()"]');if(saveBtn)saveBtn.textContent='Save sale & create receipt';$('receiptNo').value='KSC-'+String(db.next).padStart(4,'0');$('saleDate').value=today();$('saleCustomer').value='';$('salePhone').value='';$('saleMethod').value='Cash';$('saleDiscount').value=0;$('salePaid').value=0;$('saleNotes').value='';$('saleItems').innerHTML='';addItem();calcSale();$('saleMsg').textContent='';}
-function addItem(name='',qty=1,price=0){const d=document.createElement('div');d.className='itemrow';d.innerHTML='<input class="iname" placeholder="Product / service"><input class="iqty" type="number" min="1" value="'+qty+'" aria-label="Quantity"><input class="iprice" type="number" min="0" value="'+price+'" placeholder="Unit price"><button type="button" aria-label="Remove">×</button>';d.querySelectorAll('input').forEach(i=>i.addEventListener('input',calcSale));d.querySelector('button').onclick=()=>{d.remove();calcSale()};d.querySelector('.iname').value=name;$('saleItems').appendChild(d)}
-function saleLines(){return [...document.querySelectorAll('.itemrow')].map(r=>({name:r.querySelector('.iname').value.trim(),qty:Math.max(0,Number(r.querySelector('.iqty').value)||0),price:Math.max(0,Number(r.querySelector('.iprice').value)||0)})).filter(x=>x.name&&x.qty>0)}
-function totals(lines=saleLines()){const sub=lines.reduce((s,x)=>s+x.qty*x.price,0),disc=Math.max(0,Number($('saleDiscount')?.value)||0),total=Math.max(0,sub-disc),paid=Math.min(total,Math.max(0,Number($('salePaid')?.value)||0));return{sub,disc,total,paid,balance:total-paid}}
-function calcSale(){const t=totals();$('subtotal').textContent=money(t.sub);$('discountView').textContent=money(t.disc);$('totalView').textContent=money(t.total);$('paidView').textContent=money(t.paid);$('balanceView').textContent=money(t.balance)}
- function saveSale(){
- const lines=saleLines(),t=totals(lines);
- if(!lines.length){$('saleMsg').textContent='Add at least one item with a name and quantity.';return}
- if(t.disc>t.sub){$('saleMsg').textContent='Discount cannot exceed subtotal.';return}
- const customer=$('saleCustomer').value.trim()||'Walk-in customer';
- const phone=$('salePhone').value.trim();
- let r,no=$('receiptNo').value;
- if(editingReceiptId){
-  r=db.receipts.find(x=>x.id===editingReceiptId);
-  if(!r){alert('Receipt not found.');newSale();return}
-  if((Number(r.paid)||0)>t.total){
-   alert('The new total cannot be lower than payments already received ('+money(r.paid)+').');
-   return;
+const addDays=(d,n)=>{const dt=new Date(d||today());dt.setDate(dt.getDate()+n);return dt.toISOString().slice(0,10)};
+
+function esc(v){
+  return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function load(){
+  try{
+    const x=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(x){
+      db={...db,...x};
+      db.settings={...db.settings,...(x.settings||{})};
+      if(!db.settings.terms)db.settings.terms=DEFAULT_TERMS;
+      if(Array.isArray(db.receipts)){
+        db.receipts.forEach(r=>{
+          const t=cleanUgx(r.total);
+          const p=cleanUgx(r.paid);
+          const b=Math.max(0,t-p);
+          r.total=t;
+          r.paid=b===0?t:p;
+          r.balance=b===0?0:b;
+        });
+      }
+    }
+  }catch(e){}
+}
+
+function save(){
+  localStorage.setItem(KEY,JSON.stringify(db));
+  renderAll();
+}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));
+  document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
+  if(id==='sales'&&!editingReceiptId)newSale();
+  if(id==='reports')renderReports();
+  window.scrollTo(0,0);
+}
+
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+
+function startCreditSale(){
+  showPage('sales');
+  $('saleMethod').value='Credit';
+  $('salePaid').value=0;
+  $('saleDueDate').value=addDays(today(),7);
+  calcSale();
+}
+
+function toggleDueDate(){
+  if($('saleMethod').value==='Credit' && !$('saleDueDate').value){
+    $('saleDueDate').value=addDays(today(),7);
   }
-  const oldLines=r.lines||[];
-  oldLines.forEach(l=>{const st=db.stock.find(x=>x.name.toLowerCase()===l.name.toLowerCase());if(st)st.qty+=Number(l.qty)||0});
-  lines.forEach(l=>{const st=db.stock.find(x=>x.name.toLowerCase()===l.name.toLowerCase());if(st)st.qty=Math.max(0,st.qty-l.qty)});
-  r.date=$('saleDate').value||today();
-  r.customer=customer;r.phone=phone;r.method=$('saleMethod').value;
-  r.lines=lines;r.discount=t.disc;r.total=t.total;
-  r.paid=Number(r.paid)||0;
-  r.balance=Math.max(0,r.total-r.paid);
-  r.notes=$('saleNotes').value.trim();
-  no=r.no;editingReceiptId=null;
- }else{
-  r={
-   id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),
-   no,date:$('saleDate').value||today(),customer,phone,
-   method:$('saleMethod').value,lines,discount:t.disc,
-   total:t.total,paid:t.paid,balance:t.balance,
-   notes:$('saleNotes').value.trim(),
-   created:new Date().toISOString(),
-   payments:t.paid?[{amount:t.paid,method:$('saleMethod').value,date:$('saleDate').value||today(),note:'Initial payment'}]:[]
-  };
-  db.receipts.unshift(r);db.next++;
-  lines.forEach(l=>{const st=db.stock.find(x=>x.name.toLowerCase()===l.name.toLowerCase());if(st)st.qty=Math.max(0,st.qty-l.qty)});
- }
- if(customer!=='Walk-in customer'){
-  let c=db.customers.find(x=>x.phone&&x.phone===phone)||db.customers.find(x=>x.name.toLowerCase()===customer.toLowerCase());
-  if(!c){c={name:customer,phone};db.customers.push(c)}
-  else if(phone)c.phone=phone;
- }
- save();
- $('saleMsg').textContent='Receipt '+no+' saved successfully.';
- showPage('receipts');showReceipt(r.id);
+}
+
+function newSale(){
+  editingReceiptId=null;
+  $('salePaid').disabled=false;
+  const saveBtn=document.querySelector('#sales button[onclick="saveSale()"]');
+  if(saveBtn)saveBtn.textContent='Save sale & create receipt';
+  $('receiptNo').value='KSC-'+String(db.next).padStart(4,'0');
+  $('saleDate').value=today();
+  $('saleDueDate').value=addDays(today(),7);
+  if($('saleHighlightAlert'))$('saleHighlightAlert').checked=false;
+  $('saleCustomer').value='';
+  $('salePhone').value='';
+  $('saleMethod').value='Cash';
+  $('saleDiscount').value=0;
+  $('salePaid').value=0;
+  $('saleNotes').value='';
+  $('saleItems').innerHTML='';
+  addItem();
+  calcSale();
+  $('saleMsg').textContent='';
+}
+
+function addItem(name='',qty=1,price=0){
+  const d=document.createElement('div');
+  d.className='itemrow';
+  d.innerHTML='<input class="iname" list="stockOptions" placeholder="Product / service"><input class="iqty" type="number" min="1" value="'+qty+'" aria-label="Quantity"><input class="iprice" type="number" min="0" value="'+price+'" placeholder="Unit price"><button type="button" aria-label="Remove">&times;</button>';
+  const nameInp=d.querySelector('.iname');
+  const priceInp=d.querySelector('.iprice');
+  nameInp.addEventListener('change',()=>{
+    const match=db.stock.find(s=>s.name.toLowerCase()===nameInp.value.trim().toLowerCase());
+    if(match && Number(priceInp.value)===0){
+      priceInp.value=match.price||0;
+      calcSale();
+    }
+  });
+  d.querySelectorAll('input').forEach(i=>i.addEventListener('input',calcSale));
+  d.querySelector('button').onclick=()=>{d.remove();calcSale()};
+  nameInp.value=name;
+  $('saleItems').appendChild(d);
+}
+
+function saleLines(){
+  return [...document.querySelectorAll('.itemrow')].map(r=>({
+    name:r.querySelector('.iname').value.trim(),
+    qty:Math.max(0,Number(r.querySelector('.iqty').value)||0),
+    price:Math.max(0,Number(r.querySelector('.iprice').value)||0)
+  })).filter(x=>x.name&&x.qty>0);
+}
+
+function totals(lines=saleLines()){
+  const sub=lines.reduce((s,x)=>s+x.qty*x.price,0);
+  const disc=Math.max(0,Number($('saleDiscount')?.value)||0);
+  const total=Math.max(0,sub-disc);
+  const paid=Math.min(total,Math.max(0,Number($('salePaid')?.value)||0));
+  return{sub,disc,total,paid,balance:total-paid};
+}
+
+function calcSale(){
+  const t=totals();
+  $('subtotal').textContent=money(t.sub);
+  $('discountView').textContent=money(t.disc);
+  $('totalView').textContent=money(t.total);
+  $('paidView').textContent=money(t.paid);
+  $('balanceView').textContent=money(t.balance);
+}
+
+function saveSale(){
+  const lines=saleLines(),t=totals(lines);
+  if(!lines.length){$('saleMsg').textContent='Add at least one item with a name and quantity.';return}
+  if(t.disc>t.sub){$('saleMsg').textContent='Discount cannot exceed subtotal.';return}
+  const customer=$('saleCustomer').value.trim()||'Walk-in customer';
+  const phone=$('salePhone').value.trim();
+  const dueDate=$('saleDueDate').value||addDays($('saleDate').value||today(),7);
+  let r,no=$('receiptNo').value;
+  if(editingReceiptId){
+    r=db.receipts.find(x=>x.id===editingReceiptId);
+    if(!r){alert('Receipt not found.');newSale();return}
+    if((Number(r.paid)||0)>t.total){
+      alert('The new total cannot be lower than payments already received ('+money(r.paid)+').');
+      return;
+    }
+    const oldLines=r.lines||[];
+    oldLines.forEach(l=>{const st=db.stock.find(x=>x.name.toLowerCase()===l.name.toLowerCase());if(st)st.qty+=Number(l.qty)||0});
+    lines.forEach(l=>{const st=db.stock.find(x=>x.name.toLowerCase()===l.name.toLowerCase());if(st)st.qty=Math.max(0,st.qty-l.qty)});
+    r.date=$('saleDate').value||today();
+    r.dueDate=dueDate;
+    r.highlightAlert=Boolean($('saleHighlightAlert')?.checked);
+    r.customer=customer;r.phone=phone;r.method=$('saleMethod').value;
+    r.lines=lines;r.discount=t.disc;r.total=t.total;
+    r.paid=Number(r.paid)||0;
+    r.balance=Math.max(0,r.total-r.paid);
+    r.notes=$('saleNotes').value.trim();
+    no=r.no;editingReceiptId=null;
+  }else{
+    r={
+      id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),
+      no,date:$('saleDate').value||today(),dueDate,highlightAlert:Boolean($('saleHighlightAlert')?.checked),customer,phone,
+      method:$('saleMethod').value,lines,discount:t.disc,
+      total:t.total,paid:t.paid,balance:t.balance,
+      notes:$('saleNotes').value.trim(),
+      created:new Date().toISOString(),
+      payments:t.paid?[{amount:t.paid,method:$('saleMethod').value,date:$('saleDate').value||today(),note:'Initial payment'}]:[]
+    };
+    db.receipts.unshift(r);db.next++;
+    lines.forEach(l=>{const st=db.stock.find(x=>x.name.toLowerCase()===l.name.toLowerCase());if(st)st.qty=Math.max(0,st.qty-l.qty)});
+  }
+  if(customer!=='Walk-in customer'){
+    let c=db.customers.find(x=>x.phone&&x.phone===phone)||db.customers.find(x=>x.name.toLowerCase()===customer.toLowerCase());
+    if(!c){c={name:customer,phone};db.customers.push(c)}
+    else if(phone)c.phone=phone;
+  }
+  save();
+  $('saleMsg').textContent='Receipt '+no+' saved successfully.';
+  showPage('receipts');showReceipt(r.id);
 }
 
 function editReceipt(id){
- const r=db.receipts.find(x=>x.id===id);
- if(!r)return;
- editingReceiptId=id;
- showPage('sales');
- $('receiptNo').value=r.no;
- $('saleDate').value=r.date||today();
- $('saleCustomer').value=r.customer||'';
- $('salePhone').value=r.phone||'';
- $('saleMethod').value=r.method||'Cash';
- $('saleDiscount').value=Number(r.discount)||0;
- $('salePaid').value=Number(r.paid)||0;
- $('salePaid').disabled=true;
- $('saleNotes').value=r.notes||'';
- $('saleItems').innerHTML='';
- (r.lines||[]).forEach(x=>addItem(x.name,x.qty,x.price));
- if(!(r.lines||[]).length)addItem();
- calcSale();
- $('saleMsg').textContent='Editing '+r.no+'. Existing payments are protected.';
- const b=document.querySelector('#sales button[onclick="saveSale()"]');
- if(b)b.textContent='Save changes to receipt';
- window.scrollTo(0,0);
+  const r=db.receipts.find(x=>x.id===id);
+  if(!r)return;
+  editingReceiptId=id;
+  showPage('sales');
+  $('receiptNo').value=r.no;
+  $('saleDate').value=r.date||today();
+  $('saleDueDate').value=r.dueDate||addDays(r.date||today(),7);
+  if($('saleHighlightAlert'))$('saleHighlightAlert').checked=Boolean(r.highlightAlert);
+  $('saleCustomer').value=r.customer||'';
+  $('salePhone').value=r.phone||'';
+  $('saleMethod').value=r.method||'Cash';
+  $('saleDiscount').value=Number(r.discount)||0;
+  $('salePaid').value=Number(r.paid)||0;
+  $('salePaid').disabled=true;
+  $('saleNotes').value=r.notes||'';
+  $('saleItems').innerHTML='';
+  (r.lines||[]).forEach(x=>addItem(x.name,x.qty,x.price));
+  if(!(r.lines||[]).length)addItem();
+  calcSale();
+  $('saleMsg').textContent='Editing '+r.no+'. Existing payments are protected.';
+  const b=document.querySelector('#sales button[onclick="saveSale()"]');
+  if(b)b.textContent='Save changes to receipt';
+  window.scrollTo(0,0);
 }
 
 function recordPayment(id){
- const r=db.receipts.find(x=>x.id===id);
- if(!r)return;
- const balance=Math.max(0,Number(r.total||0)-Number(r.paid||0));
- if(!balance){alert('This receipt is already fully paid.');return}
- const raw=prompt('Outstanding balance: '+money(balance)+'\nEnter amount received (UGX):');
- if(raw===null)return;
- const amount=Number(raw);
- if(!Number.isFinite(amount)||amount<=0){alert('Enter a valid payment amount.');return}
- if(amount>balance){alert('Payment cannot exceed the outstanding balance.');return}
- const method=prompt('Payment method (Cash, MTN Mobile Money, Airtel Money, Bank):','Cash');
- if(method===null)return;
- if(!Array.isArray(r.payments)){
-  r.payments=r.paid?[{amount:Number(r.paid),method:r.method||'Unknown',date:r.date||today(),note:'Previously recorded payment'}]:[];
- }
- r.payments.push({amount,method:method.trim()||'Cash',date:today()});
- r.paid=Number(r.paid||0)+amount;
- r.balance=Math.max(0,r.total-r.paid);
- save();
- showReceipt(id);
+  const r=db.receipts.find(x=>x.id===id);
+  if(!r)return;
+  const total=cleanUgx(r.total);
+  const currentPaid=cleanUgx(r.paid);
+  const balance=Math.max(0,total-currentPaid);
+  if(balance<=0){
+    r.paid=total;
+    r.balance=0;
+    save();
+    alert('This receipt is already fully paid.');
+    return;
+  }
+  const raw=prompt('Outstanding balance: '+money(balance)+'\nEnter amount received (UGX):', String(balance));
+  if(raw===null)return;
+  const amount=Number(String(raw).replace(/,/g,'').trim());
+  if(!Number.isFinite(amount)||amount<=0){alert('Enter a valid payment amount.');return}
+  if(amount > balance + 0.5){alert('Payment cannot exceed the outstanding balance.');return}
+  const appliedAmount=amount >= balance - 0.5 ? balance : Math.round(amount);
+  const method=prompt('Payment method (Cash, MTN Mobile Money, Airtel Money, Bank):','Cash');
+  if(method===null)return;
+  if(!Array.isArray(r.payments)){
+    r.payments=currentPaid?[{amount:currentPaid,method:r.method||'Unknown',date:r.date||today(),note:'Previously recorded payment'}]:[];
+  }
+  r.payments.push({amount:appliedAmount,method:method.trim()||'Cash',date:today()});
+  const nextPaid=currentPaid+appliedAmount;
+  const nextBal=Math.max(0,total-nextPaid);
+  r.paid=nextBal<=0 ? total : nextPaid;
+  r.balance=nextBal<=0 ? 0 : nextBal;
+  save();
+  if($('receipts').classList.contains('active')) showReceipt(id);
 }
 
 function receiptHTML(r){
- const s=db.settings;
- return `<div class="receipt-paper"><h2>${esc(s.name)}</h2><div class="tag">${esc(s.tag)}</div><p style="text-align:center;font-size:11px">${esc(s.location||'')} · ${esc(s.phone||'')}</p><hr><div class="between"><b>SALES RECEIPT</b><b>${esc(r.no)}</b></div><p style="font-size:12px">Date: ${esc(r.date)}<br>Customer: ${esc(r.customer)}<br>Phone: ${esc(r.phone||'—')}<br>Payment: ${esc(r.method)}</p><table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th class="right">Total</th></tr></thead><tbody>${r.lines.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.qty}</td><td>${money(x.price)}</td><td class="right">${money(x.qty*x.price)}</td></tr>`).join('')}</tbody></table><div style="margin-top:12px"><div class="total-line"><span>Subtotal</span><b>${money(r.lines.reduce((a,x)=>a+x.qty*x.price,0))}</b></div><div class="total-line"><span>Discount</span><b>${money(r.discount)}</b></div><div class="total-line final"><span>TOTAL</span><span>${money(r.total)}</span></div><div class="total-line"><span>Paid</span><b>${money(r.paid)}</b></div><div class="total-line"><span>Balance</span><b>${money(r.balance)}</b></div></div>${(r.payments||[]).length?`<p style="font-size:11px"><b>Payment history</b><br>${r.payments.map(p=>`${esc(p.date)} · ${esc(p.method)} · ${money(p.amount)}`).join('<br>')}</p>`:''}${r.notes?`<p style="font-size:12px">Note: ${esc(r.notes)}</p>`:''}<div class="foot">Thank you for shopping with us!<br><b>Your Skin, Our Passion</b></div></div>`;
-}
-
-function esc(v){
- return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const s=db.settings;
+  const shortTerms=(s.terms||DEFAULT_TERMS).split('\n').slice(0,2).join(' ');
+  return `<div class="receipt-paper"><h2>${esc(s.name)}</h2><div class="tag">${esc(s.tag)}</div><p style="text-align:center;font-size:11px">${esc(s.location||'')} &middot; ${esc(s.phone||'')}</p><hr><div class="between"><b>SALES RECEIPT</b><b>${esc(r.no)}</b></div><p style="font-size:12px">Date: ${esc(r.date)}<br>Customer: ${esc(r.customer)}<br>Phone: ${esc(r.phone||'—')}<br>Payment: ${esc(r.method)}${Number(r.balance)>0 && r.dueDate?`<br><b>Due Date: ${esc(r.dueDate)}</b>`:''}</p><table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th class="right">Total</th></tr></thead><tbody>${r.lines.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.qty}</td><td>${money(x.price)}</td><td class="right">${money(x.qty*x.price)}</td></tr>`).join('')}</tbody></table><div style="margin-top:12px"><div class="total-line"><span>Subtotal</span><b>${money(r.lines.reduce((a,x)=>a+x.qty*x.price,0))}</b></div><div class="total-line"><span>Discount</span><b>${money(r.discount)}</b></div><div class="total-line final"><span>TOTAL</span><span>${money(r.total)}</span></div><div class="total-line"><span>Paid</span><b>${money(r.paid)}</b></div><div class="total-line"><span>Balance</span><b>${money(r.balance)}</b></div></div>${(r.payments||[]).length?`<p style="font-size:11px"><b>Payment history</b><br>${r.payments.map(p=>`${esc(p.date)} &middot; ${esc(p.method)} &middot; ${money(p.amount)}`).join('<br>')}</p>`:''}${r.notes?`<p style="font-size:12px">Note: ${esc(r.notes)}</p>`:''}<div class="terms-note"><b>Terms:</b> ${esc(shortTerms)}</div><div class="foot">Thank you for shopping with us!<br><b>${esc(s.tag)}</b></div></div>`;
 }
 
 function showReceipt(id){
- const r=db.receipts.find(x=>x.id===id);
- if(!r)return;
- const d=$('receiptDetail');
- d.classList.remove('hidden');
- const status=Number(r.balance)>0?(Number(r.paid)>0?'Partially paid':'Credit / unpaid'):'Fully paid';
- d.innerHTML=`<div class="between no-print"><b>${esc(r.no)} · ${esc(r.customer)} <span class="pill">${status}</span></b><button class="btn light small" onclick="$('receiptDetail').classList.add('hidden')">Close</button></div><div id="receiptToPrint">${receiptHTML(r)}</div><div class="actions no-print" style="margin-top:12px"><button class="btn goldbtn" onclick="editReceipt('${r.id}')">Edit receipt</button>${Number(r.balance)>0?`<button class="btn goldbtn" onclick="recordPayment('${r.id}')">Record payment</button>`:''}<button class="btn light" onclick="printReceipt('${r.id}')">Print / Save PDF</button><button class="btn light" onclick="shareReceipt('${r.id}')">Share receipt</button><button class="btn light" onclick="deleteReceipt('${r.id}')">Delete</button></div>`;
- d.scrollIntoView({behavior:'smooth'});
+  const r=db.receipts.find(x=>x.id===id);
+  if(!r)return;
+  const d=$('receiptDetail');
+  d.classList.remove('hidden');
+  const status=Number(r.balance)>0?(Number(r.paid)>0?'Partially paid':'Credit / unpaid'):'Fully paid';
+  d.innerHTML=`<div class="between no-print"><b>${esc(r.no)} &middot; ${esc(r.customer)} <span class="badge badge-amber">${status}</span></b><button class="btn light small" onclick="$('receiptDetail').classList.add('hidden')">Close</button></div><div id="receiptToPrint">${receiptHTML(r)}</div><div class="actions no-print" style="margin-top:12px"><button class="btn goldbtn" onclick="editReceipt('${r.id}')">Edit receipt</button>${Number(r.balance)>0?`<button class="btn goldbtn" onclick="recordPayment('${r.id}')">Record payment</button>`:''}<button class="btn light" onclick="printReceipt('${r.id}')">Print / Save PDF</button><button class="btn light" onclick="shareReceipt('${r.id}')">Share receipt</button><button class="btn red" onclick="deleteReceipt('${r.id}')">Delete</button></div>`;
+  d.scrollIntoView({behavior:'smooth'});
 }
 
 function printReceipt(id){
- const r=db.receipts.find(x=>x.id===id);
- $('printArea').innerHTML=receiptHTML(r);
- window.print();
- $('printArea').innerHTML='';
+  const r=db.receipts.find(x=>x.id===id);
+  $('printArea').innerHTML=receiptHTML(r);
+  window.print();
+  $('printArea').innerHTML='';
 }
 
 async function shareReceipt(id){
- const r=db.receipts.find(x=>x.id===id);
- const text=`${db.settings.name}\nReceipt ${r.no}\nDate: ${r.date}\nCustomer: ${r.customer}\nTotal: ${money(r.total)}\nPaid: ${money(r.paid)}\nBalance: ${money(r.balance)}\nThank you!`;
- if(navigator.share){try{await navigator.share({title:r.no,text})}catch(e){}}
- else{await navigator.clipboard?.writeText(text);alert('Receipt summary copied. You can paste it into WhatsApp.')}
+  const r=db.receipts.find(x=>x.id===id);
+  const text=`${db.settings.name}\nReceipt ${r.no}\nDate: ${r.date}\nCustomer: ${r.customer}\nTotal: ${money(r.total)}\nPaid: ${money(r.paid)}\nBalance: ${money(r.balance)}\nThank you!`;
+  if(navigator.share){try{await navigator.share({title:r.no,text})}catch(e){}}
+  else{await navigator.clipboard?.writeText(text);alert('Receipt summary copied. You can paste it into WhatsApp.')}
 }
 
 function deleteReceipt(id){
- if(!confirm('Delete this receipt? Stock will not be adjusted automatically.'))return;
- db.receipts=db.receipts.filter(x=>x.id!==id);
- save();$('receiptDetail').classList.add('hidden');
+  if(!confirm('Delete this receipt? Stock will not be adjusted automatically.'))return;
+  db.receipts=db.receipts.filter(x=>x.id!==id);
+  save();$('receiptDetail').classList.add('hidden');
 }
 
 function renderReceipts(){
- const q=($('receiptSearch')?.value||'').toLowerCase();
- const arr=db.receipts.filter(r=>[r.no,r.customer,r.phone].join(' ').toLowerCase().includes(q));
- $('receiptRows').innerHTML=arr.map(r=>`<tr><td><b>${esc(r.no)}</b></td><td>${esc(r.date)}</td><td>${esc(r.customer)}</td><td>${money(r.total)}</td><td class="${r.balance?'danger':'success'}">${money(r.balance)}</td><td><button class="btn light small" onclick="showReceipt('${r.id}')">Open</button></td></tr>`).join('');
- $('receiptEmpty').classList.toggle('hidden',arr.length>0);
+  const q=($('receiptSearch')?.value||'').toLowerCase();
+  const arr=db.receipts.filter(r=>[r.no,r.customer,r.phone].join(' ').toLowerCase().includes(q));
+  $('receiptRows').innerHTML=arr.map(r=>`<tr><td><b>${esc(r.no)}</b></td><td>${esc(r.date)}</td><td>${esc(r.customer)}</td><td>${money(r.total)}</td><td class="${r.balance?'red':'green'}">${money(r.balance)}</td><td><button class="btn light small" onclick="showReceipt('${r.id}')">Open</button></td></tr>`).join('');
+  $('receiptEmpty').classList.toggle('hidden',arr.length>0);
+}
+
+/* CREDIT SALES MANAGER + DEADLINE & HIGHLIGHT ALERTS */
+function setSaleDeadline(days){
+  const base=$('saleDate')?.value||today();
+  $('saleDueDate').value=addDays(base,days);
+}
+
+function daysUntil(dateStr){
+  if(!dateStr)return null;
+  const a=new Date(today()+'T00:00:00');
+  const b=new Date(dateStr+'T00:00:00');
+  return Math.round((b-a)/86400000);
+}
+
+function getDeadlineBadge(r){
+  const diff=daysUntil(r.dueDate);
+  if(diff===null)return{label:'No deadline set',cls:'badge-amber',urgency:2};
+  if(diff<0)return{label:`OVERDUE ${Math.abs(diff)}d (${r.dueDate})`,cls:'badge-red',urgency:0};
+  if(diff===0)return{label:`DUE TODAY (${r.dueDate})`,cls:'badge-red',urgency:1};
+  if(diff<=2)return{label:`Due in ${diff}d (${r.dueDate})`,cls:'badge-amber',urgency:1};
+  return{label:`Due ${r.dueDate} (${diff}d)`,cls:'badge-green',urgency:3};
+}
+
+function setCreditDeadline(receiptId){
+  const r=db.receipts.find(x=>x.id===receiptId);
+  if(!r)return;
+  const current=r.dueDate||addDays(today(),7);
+  const nextDate=prompt(`Set payment deadline (YYYY-MM-DD) for ${r.customer} (${r.no}):`,current);
+  if(nextDate===null)return;
+  const trimmed=nextDate.trim();
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(trimmed)){
+    alert('Please enter a valid date in YYYY-MM-DD format, e.g. '+addDays(today(),7));
+    return;
+  }
+  r.dueDate=trimmed;
+  r.highlightAlert=true;
+  save();
+}
+
+function toggleCreditHighlight(receiptId){
+  const r=db.receipts.find(x=>x.id===receiptId);
+  if(!r)return;
+  r.highlightAlert=!Boolean(r.highlightAlert);
+  save();
+}
+
+function renderCreditBook(){
+  const unpaid=db.receipts
+    .filter(r=>Number(r.balance)>0)
+    .sort((a,b)=>{
+      const ua=getDeadlineBadge(a).urgency - (a.highlightAlert?1:0);
+      const ub=getDeadlineBadge(b).urgency - (b.highlightAlert?1:0);
+      if(ua!==ub)return ua-ub;
+      return String(a.dueDate||'9999-99-99').localeCompare(String(b.dueDate||'9999-99-99'));
+    });
+  const totalBal=unpaid.reduce((a,r)=>a+Number(r.balance||0),0);
+  const overdueItems=unpaid.filter(r=>{const d=daysUntil(r.dueDate);return d!==null && d<0;});
+  const dueSoonItems=unpaid.filter(r=>{const d=daysUntil(r.dueDate);return d!==null && d>=0 && d<=2;});
+  const highlightedItems=unpaid.filter(r=>Boolean(r.highlightAlert));
+
+  $('dashCreditTotal').textContent=money(totalBal);
+  $('dashCreditMeta').textContent=`${unpaid.length} Debtor${unpaid.length===1?'':'s'}${overdueItems.length?' · '+overdueItems.length+' Overdue':''}`;
+  $('cbTotalUnpaid').textContent=money(totalBal);
+  $('cbAccountCount').textContent=unpaid.length;
+
+  const bannerEl=$('dashDeadlineAlertBanner');
+  if(bannerEl){
+    if(overdueItems.length){
+      bannerEl.innerHTML=`<div class="deadline-banner">
+        <span><b>&#9888; Overdue Alert:</b> ${overdueItems.length} account${overdueItems.length===1?'':'s'} past deadline (${overdueItems.map(x=>esc(x.customer)).slice(0,2).join(', ')})</span>
+        <button type="button" class="btn tiny red" onclick="showPage('credit')">Manage Deadlines</button>
+      </div>`;
+    }else if(dueSoonItems.length || highlightedItems.length){
+      const count=Math.max(dueSoonItems.length,highlightedItems.length);
+      bannerEl.innerHTML=`<div class="deadline-banner amber">
+        <span><b>&#128276; Reminder Highlight:</b> ${count} credit account${count===1?'':'s'} flagged or due soon</span>
+        <button type="button" class="btn tiny light" onclick="showPage('credit')">View Alerts</button>
+      </div>`;
+    }else{
+      bannerEl.innerHTML='';
+    }
+  }
+
+  $('dashCreditList').innerHTML=unpaid.slice(0,4).map(r=>{
+    const b=getDeadlineBadge(r);
+    const diff=daysUntil(r.dueDate);
+    const rowCls=diff!==null&&diff<0?'alert-overdue':(diff!==null&&diff<=2?'alert-due-soon':(r.highlightAlert?'alert-pinned':''));
+    return `<div class="credit-row ${rowCls}">
+      <div>
+        <div class="credit-name">${r.highlightAlert?'&#128276; ':''}${esc(r.customer)}</div>
+        <div class="credit-meta"><span class="badge ${b.cls}">${esc(b.label)}</span> &middot; ${esc(r.no)}</div>
+      </div>
+      <div class="sale-right">
+        <span class="sale-amt">${money(r.balance)}</span>
+        <button type="button" class="btn tiny light" onclick="setCreditDeadline('${r.id}')" title="Set deadline">Deadline</button>
+        <button type="button" class="btn tiny ${diff!==null&&diff<0?'red':'greenbtn'}" onclick="sendCreditWhatsApp('${r.id}')" title="Send reminder on WhatsApp Business">WA</button>
+      </div>
+    </div>`;
+  }).join('')||'No active credit balances. Tap "+ Credit Sale" to record one.';
+
+  $('creditRows').innerHTML=unpaid.map(r=>{
+    const b=getDeadlineBadge(r);
+    const diff=daysUntil(r.dueDate);
+    const trCls=diff!==null&&diff<0?'row-overdue':(diff!==null&&diff<=2?'row-due-soon':(r.highlightAlert?'row-pinned':''));
+    return `<tr class="${trCls}">
+      <td><b>${r.highlightAlert?'&#128276; ':''}${esc(r.no)}</b></td>
+      <td>${esc(r.customer)}<br><span class="hint">${esc(r.phone||'No phone')}</span></td>
+      <td><span class="badge ${b.cls}">${esc(b.label)}</span></td>
+      <td>${money(r.total)}</td>
+      <td class="red"><b>${money(r.balance)}</b></td>
+      <td>
+        <div class="actions">
+          <button class="btn tiny goldbtn" onclick="recordPayment('${r.id}')">Collect</button>
+          <button class="btn tiny light" onclick="setCreditDeadline('${r.id}')">Set Deadline</button>
+          <button class="btn tiny ${r.highlightAlert?'goldbtn':'light'}" onclick="toggleCreditHighlight('${r.id}')">${r.highlightAlert?'Unpin':'Alert'}</button>
+          <button class="btn tiny greenbtn" onclick="sendCreditWhatsApp('${r.id}')">WhatsApp Biz</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+  $('creditEmpty').classList.toggle('hidden',unpaid.length>0);
+}
+
+function remindDebtor(receiptId){
+  const r=db.receipts.find(x=>x.id===receiptId);
+  if(!r)return;
+  selectAiType('reminder');
+  const sel=$('aiCustomerSelect');
+  sel.value='receipt:'+r.id;
+  generateAiMessage();
+  $('aiMessageBox').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* AI MESSAGE CREATOR */
+function populateAiTargets(){
+  const sel=$('aiCustomerSelect');
+  if(!sel)return;
+  const prev=sel.value;
+  const unpaid=db.receipts.filter(r=>Number(r.balance)>0);
+  let opts='<option value="">General / Walk-in Customer</option>';
+  if(unpaid.length){
+    opts+='<optgroup label="Credit Balances">';
+    unpaid.forEach(r=>{
+      opts+=`<option value="receipt:${r.id}">${esc(r.customer)} — Balance ${money(r.balance)}</option>`;
+    });
+    opts+='</optgroup>';
+  }
+  if(db.customers.length){
+    opts+='<optgroup label="Saved Customers">';
+    db.customers.forEach((c,idx)=>{
+      opts+=`<option value="cust:${idx}">${esc(c.name)} ${c.phone?'('+esc(c.phone)+')':''}</option>`;
+    });
+    opts+='</optgroup>';
+  }
+  sel.innerHTML=opts;
+  if(prev)sel.value=prev;
+}
+
+function selectAiType(type){
+  currentAiType=type;
+  document.querySelectorAll('.ai-type-btn').forEach(b=>b.classList.toggle('active',b.dataset.type===type));
+  generateAiMessage();
+}
+
+function getSelectedAiRecipient(){
+  const val=$('aiCustomerSelect')?.value||'';
+  if(val.startsWith('receipt:')){
+    const r=db.receipts.find(x=>x.id===val.slice(8));
+    if(r)return{name:r.customer,phone:r.phone||'',balance:r.balance,no:r.no,due:r.dueDate||''};
+  }
+  if(val.startsWith('cust:')){
+    const c=db.customers[Number(val.slice(5))];
+    if(c)return{name:c.name,phone:c.phone||'',balance:0};
+  }
+  const firstDebtor=db.receipts.find(r=>Number(r.balance)>0);
+  if(firstDebtor && currentAiType==='reminder'){
+    return{name:firstDebtor.customer,phone:firstDebtor.phone||'',balance:firstDebtor.balance,no:firstDebtor.no,due:firstDebtor.dueDate||''};
+  }
+  return{name:'Valued Customer',phone:'',balance:0};
+}
+
+function generateAiMessage(cycle=false){
+  if(cycle)aiVariantIdx=(aiVariantIdx+1)%3;
+  const s=db.settings;
+  const rec=getSelectedAiRecipient();
+  const topStock=db.stock.slice(0,3).map(x=>x.name).join(', ')||'body oils, lotions, and brightening creams';
+  const balText=rec.balance?money(rec.balance):'your open account balance';
+  const dueText=rec.due?` (due ${rec.due})`:'';
+  const templates={
+    reminder:[
+      `Dear ${rec.name}, friendly reminder from ${s.name} regarding your balance of ${balText}${dueText}. Payments can be made via Cash or Mobile Money (${s.phone}). Thank you!`,
+      `Hello ${rec.name}, hope you are glowing! This is a quick courtesy follow-up from ${s.name} on receipt ${rec.no||'balance'} of ${balText}. Kindly settle via ${s.phone}. Asante!`,
+      `Hi ${rec.name}, warm greetings from ${s.name} (${s.location}). Please remember your pending balance of ${balText}${dueText}. Reach us on ${s.phone} once cleared. Thank you!`
+    ],
+    restock:[
+      `Hello ${rec.name}! Fresh stock has just landed at ${s.name} (${s.location}) including ${topStock}. Order early via WhatsApp or call ${s.phone}. Your Skin, Our Passion!`,
+      `Glow update from ${s.name}! Our shelves are freshly restocked with authentic skincare favorites (${topStock}). Visit us in ${s.location} or message ${s.phone} for delivery!`,
+      `Hi ${rec.name}, your favorite skincare products (${topStock}) are back in stock at ${s.name}. Reply to reserve yours today or call ${s.phone}!`
+    ],
+    promo:[
+      `Special Treat from ${s.name}! Enjoy exclusive bundle prices on nourishing oils, lotions & creams this week in ${s.location}. Message us on ${s.phone} to order!`,
+      `Hello ${rec.name}! Thank you for trusting ${s.name}. Shop any 2 skincare items this week and enjoy a special loyalty discount. Call/WhatsApp ${s.phone}!`,
+      `Radiant Skin Deal at ${s.name}: Stock up on genuine lotions, sunscreens & shower gels at unbeatable prices. Visit ${s.location} or order on ${s.phone}.`
+    ],
+    thanks:[
+      `Thank you for shopping with ${s.name}, ${rec.name}! We appreciate your support. For skincare advice or reorders, reach us anytime on ${s.phone}. Your Skin, Our Passion!`,
+      `Hello ${rec.name}, thank you for choosing ${s.name} today! Wishing you healthy, glowing skin. Save our line ${s.phone} for quick delivery anytime.`,
+      `We appreciate your business, ${rec.name}! Thank you for visiting ${s.name} (${s.location}). Reach us on ${s.phone} whenever you need a refill!`
+    ]
+  };
+  const list=templates[currentAiType]||templates.reminder;
+  $('aiMessageBox').value=list[aiVariantIdx % list.length];
+}
+
+function formatUgPhone(raw){
+  let digits=(raw||'').replace(/\D/g,'');
+  if(!digits)return '';
+  if(digits.startsWith('0'))digits='256'+digits.slice(1);
+  else if(digits.length===9 && (digits.startsWith('7')||digits.startsWith('3')))digits='256'+digits;
+  return digits;
+}
+
+function openWhatsAppBusiness(rawPhone, text){
+  const digits=formatUgPhone(rawPhone);
+  const encoded=encodeURIComponent(text||'');
+  const webUrl=digits?`https://api.whatsapp.com/send?phone=${digits}&text=${encoded}`:`https://api.whatsapp.com/send?text=${encoded}`;
+  const isAndroid=/Android/i.test(navigator.userAgent||'');
+  if(isAndroid){
+    const intentUrl=`intent://send?${digits?'phone='+digits+'&':''}text=${encoded}#Intent;scheme=whatsapp;package=com.whatsapp.w4b;S.browser_fallback_url=${encodeURIComponent(webUrl)};end`;
+    window.location.href=intentUrl;
+  }else{
+    window.open(webUrl,'_blank','noopener');
+  }
+}
+
+function sendAiWhatsApp(){
+  const msg=$('aiMessageBox').value.trim();
+  if(!msg)return;
+  const rec=getSelectedAiRecipient();
+  openWhatsAppBusiness(rec.phone, msg);
+}
+
+function sendCreditWhatsApp(receiptId){
+  const r=db.receipts.find(x=>x.id===receiptId);
+  if(!r)return;
+  const s=db.settings;
+  const dueText=r.dueDate?` (due ${r.dueDate})`:'';
+  const msg=`Dear ${r.customer}, friendly reminder from ${s.name} regarding your credit balance of ${money(r.balance)}${dueText} on receipt ${r.no}. Payments can be made via Cash or Mobile Money (${s.phone}). Thank you!`;
+  openWhatsAppBusiness(r.phone, msg);
+}
+
+async function copyAiMessage(){
+  const msg=$('aiMessageBox').value.trim();
+  if(!msg)return;
+  try{
+    await navigator.clipboard.writeText(msg);
+    alert('Message copied! Ready to paste into SMS or WhatsApp.');
+  }catch(e){
+    $('aiMessageBox').select();
+    document.execCommand('copy');
+    alert('Message copied!');
+  }
+}
+
+/* TERMS & CONDITIONS MODAL */
+function openTermsModal(){
+  const lines=(db.settings.terms||DEFAULT_TERMS).split('\n').filter(Boolean);
+  $('termsModalBody').innerHTML=`<ol class="terms-list">${lines.map(l=>`<li>${esc(l.replace(/^\d+\.\s*/,''))}</li>`).join('')}</ol><p class="hint"><b>Store Contact:</b> ${esc(db.settings.name)} &middot; ${esc(db.settings.phone)} (${esc(db.settings.location)})</p>`;
+  $('termsModal').classList.add('open');
+}
+
+function closeTermsModal(){
+  $('termsModal').classList.remove('open');
+}
+
+function shareTerms(){
+  const text=`*${db.settings.name} — Sales & Credit Terms & Conditions*\n\n${db.settings.terms||DEFAULT_TERMS}\n\nContact: ${db.settings.phone} (${db.settings.location})`;
+  const phone=$('termsRecipientPhone')?.value.trim()||'';
+  openWhatsAppBusiness(phone, text);
+}
+
+async function copyTerms(){
+  const text=`${db.settings.name} — Sales & Credit Terms & Conditions\n\n${db.settings.terms||DEFAULT_TERMS}\n\nContact: ${db.settings.phone} (${db.settings.location})`;
+  try{
+    await navigator.clipboard.writeText(text);
+    alert('Terms & Conditions copied to clipboard.');
+  }catch(e){
+    alert('Could not copy automatically.');
+  }
+}
+
+
+/* PHONE CONTACTS PICKER INTEGRATION */
+async function pickContactFor(target){
+  const isSale = target === 'sale';
+  const nameEl = isSale ? $('saleCustomer') : $('custName');
+  const phoneEl = isSale ? $('salePhone') : $('custPhone');
+  const hintEl = $('contactPickerHint');
+
+  if ('contacts' in navigator && typeof navigator.contacts?.select === 'function') {
+    try {
+      const selected = await navigator.contacts.select(['name', 'tel'], { multiple: false });
+      if (selected && selected.length > 0) {
+        const contact = selected[0];
+        const rawName = Array.isArray(contact.name) ? (contact.name[0] || '') : (contact.name || '');
+        const tels = Array.isArray(contact.tel) ? contact.tel : (contact.tel ? [contact.tel] : []);
+        const rawPhone = tels[0] || '';
+        if (rawName && nameEl && (!nameEl.value.trim() || !isSale)) {
+          nameEl.value = rawName.trim();
+        }
+        if (phoneEl && rawPhone) {
+          phoneEl.value = String(rawPhone).replace(/\s+/g, '').trim();
+        }
+        if (hintEl) {
+          hintEl.textContent = `Selected ${rawName || 'contact'} (${rawPhone || 'no number'}) from phone contacts.`;
+        }
+        return;
+      }
+    } catch (err) {
+      if (hintEl) {
+        hintEl.textContent = 'Phone contact picker was cancelled or blocked. Type or choose from saved customers below.';
+      }
+    }
+  } else {
+    alert('Direct phone contacts access requires a browser supporting the Contact Picker API (such as Chrome on Android over HTTPS). You can type the number or select from saved customers.');
+  }
 }
 
 function addCustomer(){
- const name=$('custName').value.trim(),phone=$('custPhone').value.trim();
- if(!name){alert('Enter customer name.');return}
- let c=db.customers.find(x=>phone&&x.phone===phone);
- if(c){c.name=name}else db.customers.push({name,phone});
- $('custName').value='';$('custPhone').value='';save();
+  const name=$('custName').value.trim(),phone=$('custPhone').value.trim();
+  if(!name){alert('Enter customer name.');return}
+  let c=db.customers.find(x=>phone&&x.phone===phone);
+  if(c){c.name=name}else db.customers.push({name,phone});
+  $('custName').value='';$('custPhone').value='';save();
 }
 
 function renderCustomers(){
- $('customerRows').innerHTML=db.customers.map(c=>{
-  const rs=db.receipts.filter(r=>(c.phone&&r.phone===c.phone)||r.customer.toLowerCase()===c.name.toLowerCase());
-  return `<tr><td>${esc(c.name)}</td><td>${esc(c.phone||'—')}</td><td>${rs.length}</td><td>${money(rs.reduce((a,r)=>a+r.total,0))}</td></tr>`;
- }).join('');
- $('customerEmpty').classList.toggle('hidden',db.customers.length>0);
- $('customerOptions').innerHTML=db.customers.map(c=>`<option value="${esc(c.name)}">`).join('');
+  $('customerRows').innerHTML=db.customers.map(c=>{
+    const rs=db.receipts.filter(r=>(c.phone&&r.phone===c.phone)||r.customer.toLowerCase()===c.name.toLowerCase());
+    return `<tr><td>${esc(c.name)}</td><td>${esc(c.phone||'—')}</td><td>${rs.length}</td><td>${money(rs.reduce((a,r)=>a+r.total,0))}</td></tr>`;
+  }).join('');
+  $('customerEmpty').classList.toggle('hidden',db.customers.length>0);
+  $('customerOptions').innerHTML=db.customers.map(c=>`<option value="${esc(c.name)}">`).join('');
 }
 
 function addStock(){
- const name=$('stockName').value.trim(),qty=Number($('stockQty').value),cost=Number($('stockCost').value)||0,price=Number($('stockPrice').value)||0;
- if(!name||qty<0||!Number.isFinite(qty)){alert('Enter a product name and valid quantity.');return}
- let s=db.stock.find(x=>x.name.toLowerCase()===name.toLowerCase());
- if(s){s.qty+=qty;s.cost=cost;s.price=price;s.sku=$('stockSku').value.trim()}
- else db.stock.push({id:Date.now(),name,sku:$('stockSku').value.trim(),qty,cost,price});
- ['stockName','stockSku','stockCost','stockPrice','stockQty'].forEach(id=>$(id).value='');
- save();
+  const name=$('stockName').value.trim(),qty=Number($('stockQty').value),cost=Number($('stockCost').value)||0,price=Number($('stockPrice').value)||0;
+  if(!name||qty<0||!Number.isFinite(qty)){alert('Enter a product name and valid quantity.');return}
+  let s=db.stock.find(x=>x.name.toLowerCase()===name.toLowerCase());
+  if(s){s.qty+=qty;s.cost=cost;s.price=price;s.sku=$('stockSku').value.trim()}
+  else db.stock.push({id:Date.now(),name,sku:$('stockSku').value.trim(),qty,cost,price});
+  ['stockName','stockSku','stockCost','stockPrice','stockQty'].forEach(id=>$(id).value='');
+  save();
 }
 
 function adjustStock(id){
- const s=db.stock.find(x=>x.id===id);
- const v=prompt('Enter new stock quantity for '+s.name,s.qty);
- if(v===null)return;
- const n=Number(v);
- if(!Number.isFinite(n)||n<0){alert('Enter a valid quantity.');return}
- s.qty=n;save();
+  const s=db.stock.find(x=>x.id===id);
+  const v=prompt('Enter new stock quantity for '+s.name,s.qty);
+  if(v===null)return;
+  const n=Number(v);
+  if(!Number.isFinite(n)||n<0){alert('Enter a valid quantity.');return}
+  s.qty=n;save();
 }
 
 function renderStock(){
- $('stockRows').innerHTML=db.stock.map(s=>`<tr><td><b>${esc(s.name)}</b><br><span class="hint">${esc(s.sku||'')}</span></td><td class="${s.qty<=5?'danger':''}">${s.qty}</td><td>${money(s.cost)}</td><td>${money(s.price)}</td><td><button class="btn light small" onclick="adjustStock(${s.id})">Adjust</button></td></tr>`).join('');
- $('stockEmpty').classList.toggle('hidden',db.stock.length>0);
+  $('stockRows').innerHTML=db.stock.map(s=>`<tr><td><b>${esc(s.name)}</b><br><span class="hint">${esc(s.sku||'')}</span></td><td class="${s.qty<=5?'red':''}">${s.qty}</td><td>${money(s.cost)}</td><td>${money(s.price)}</td><td><button class="btn light small" onclick="adjustStock(${s.id})">Adjust</button></td></tr>`).join('');
+  $('stockEmpty').classList.toggle('hidden',db.stock.length>0);
+  $('stockOptions').innerHTML=db.stock.map(s=>`<option value="${esc(s.name)}">`).join('');
 }
 
 function addExpense(){
- const desc=$('expDesc').value.trim(),amount=Number($('expAmount').value);
- if(!desc||!amount||amount<0){alert('Enter a description and amount.');return}
- db.expenses.unshift({id:Date.now(),desc,amount,date:$('expDate').value||today(),category:$('expCategory').value});
- $('expDesc').value='';$('expAmount').value='';save();
+  const desc=$('expDesc').value.trim(),amount=Number($('expAmount').value);
+  if(!desc||!amount||amount<0){alert('Enter a description and amount.');return}
+  db.expenses.unshift({id:Date.now(),desc,amount,date:$('expDate').value||today(),category:$('expCategory').value});
+  $('expDesc').value='';$('expAmount').value='';save();
 }
 
 function renderExpenses(){
- $('expenseRows').innerHTML=db.expenses.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.desc)}</td><td>${esc(e.category)}</td><td>${money(e.amount)}</td><td><button class="btn light small" onclick="deleteExpense(${e.id})">Delete</button></td></tr>`).join('');
- $('expenseEmpty').classList.toggle('hidden',db.expenses.length>0);
+  $('expenseRows').innerHTML=db.expenses.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.desc)}</td><td>${esc(e.category)}</td><td>${money(e.amount)}</td><td><button class="btn light small" onclick="deleteExpense(${e.id})">Delete</button></td></tr>`).join('');
+  $('expenseEmpty').classList.toggle('hidden',db.expenses.length>0);
 }
 
 function deleteExpense(id){
- if(confirm('Delete this expense?')){db.expenses=db.expenses.filter(e=>e.id!==id);save()}
+  if(confirm('Delete this expense?')){db.expenses=db.expenses.filter(e=>e.id!==id);save()}
 }
 
 function inRange(d,from,to){return d>=from&&d<=to}
 
 function renderReports(){
- const from=$('reportFrom').value||'0000-01-01',to=$('reportTo').value||'9999-12-31';
- const rs=db.receipts.filter(r=>inRange(r.date,from,to)),es=db.expenses.filter(e=>inRange(e.date,from,to));
- const sales=rs.reduce((a,r)=>a+r.total,0),paid=rs.reduce((a,r)=>a+r.paid,0),bal=rs.reduce((a,r)=>a+r.balance,0),exp=es.reduce((a,e)=>a+e.amount,0);
- let cost=0;
- rs.forEach(r=>r.lines.forEach(l=>{const s=db.stock.find(x=>x.name.toLowerCase()===l.name.toLowerCase());if(s)cost+=s.cost*l.qty}));
- $('rSales').textContent=money(sales);$('rPaid').textContent=money(paid);$('rBalance').textContent=money(bal);$('rExpenses').textContent=money(exp);$('rProfit').textContent=money(sales-cost-exp);
+  const from=$('reportFrom').value||'0000-01-01',to=$('reportTo').value||'9999-12-31';
+  const rs=db.receipts.filter(r=>inRange(r.date,from,to)),es=db.expenses.filter(e=>inRange(e.date,from,to));
+  const sales=rs.reduce((a,r)=>a+r.total,0),paid=rs.reduce((a,r)=>a+r.paid,0),bal=rs.reduce((a,r)=>a+r.balance,0),exp=es.reduce((a,e)=>a+e.amount,0);
+  let cost=0;
+  rs.forEach(r=>r.lines.forEach(l=>{const s=db.stock.find(x=>x.name.toLowerCase()===l.name.toLowerCase());if(s)cost+=s.cost*l.qty}));
+  $('rSales').textContent=money(sales);$('rPaid').textContent=money(paid);$('rBalance').textContent=money(bal);$('rExpenses').textContent=money(exp);$('rProfit').textContent=money(sales-cost-exp);
 }
 
 function renderHome(){
- const d=today(),rs=db.receipts.filter(r=>r.date===d);
- $('todayLabel').textContent=d;
- $('todaySales').textContent=money(rs.reduce((a,r)=>a+r.total,0));
- $('todayPaid').textContent=money(rs.reduce((a,r)=>a+r.paid,0));
- $('outstanding').textContent=money(db.receipts.reduce((a,r)=>a+r.balance,0));
- $('receiptCount').textContent=db.receipts.length;
- $('recentSales').innerHTML=db.receipts.slice(0,5).map(r=>`<div class="between" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>${esc(r.no)} · ${esc(r.customer)}</span><b>${money(r.total)}</b></div>`).join('')||'No sales yet.';
- $('lowStock').innerHTML=db.stock.filter(s=>s.qty<=5).map(s=>`<div class="between" style="padding:5px 0"><span>${esc(s.name)}</span><b class="danger">${s.qty} left</b></div>`).join('')|| (db.stock.length?'All recorded products have more than 5 units.':'No stock items recorded.');
+  const d=today();
+  const rs=db.receipts.filter(r=>r.date===d);
+  const unpaid=db.receipts.filter(r=>Number(r.balance)>0);
+  const formattedDate=new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  $('todayLabel').textContent=formattedDate;
+  $('todaySales').textContent=money(rs.reduce((a,r)=>a+r.total,0));
+  $('todayOrderCount').textContent=`+${rs.length} order${rs.length===1?'':'s'} today`;
+  $('todayPaid').textContent=money(rs.reduce((a,r)=>a+r.paid,0));
+  $('outstanding').textContent=money(db.receipts.reduce((a,r)=>a+r.balance,0));
+  $('unpaidCount').textContent=`${unpaid.length} pending credit sale${unpaid.length===1?'':'s'}`;
+  $('receiptCount').textContent=db.receipts.length;
+
+  $('recentSales').innerHTML=db.receipts.slice(0,4).map(r=>{
+    const paid=Number(r.balance)===0;
+    return `<div class="sale-row" onclick="showPage('receipts');showReceipt('${r.id}')" style="cursor:pointer">
+      <div>
+        <div class="sale-meta">${esc(r.no)} &middot; ${esc(r.customer)}</div>
+        <div class="sale-sub">${esc(r.date)} &middot; ${esc(r.method)}</div>
+      </div>
+      <div class="sale-right">
+        <span class="sale-amt">${money(r.total)}</span>
+        <span class="badge ${paid?'badge-green':'badge-amber'}">${paid?'Completed':'Credit'}</span>
+      </div>
+    </div>`;
+  }).join('')||'No sales yet. Tap "+ New receipt" to record your first sale.';
+
+  const low=db.stock.filter(s=>s.qty<=5);
+  $('lowStock').innerHTML=low.map(s=>`<div class="stock-item">
+    <div>
+      <div class="stock-name">${esc(s.name)}</div>
+      <div class="stock-desc">Selling: ${money(s.price)} ${s.sku?'&middot; SKU: '+esc(s.sku):''}</div>
+    </div>
+    <span class="badge ${s.qty<=2?'badge-red':'badge-amber'}">${s.qty} left</span>
+  </div>`).join('')||(db.stock.length?'All recorded products have more than 5 units in stock.':'No stock items recorded yet.');
+
+  if(db.lastBackup){
+    $('lastBackupLabel').textContent='Last backed up: '+new Date(db.lastBackup).toLocaleString();
+  }
 }
 
 function renderAll(){
- renderHome();renderReceipts();renderCustomers();renderStock();renderExpenses();renderReports();
- if($('bizName')){
-  $('bizName').value=db.settings.name;$('bizPhone').value=db.settings.phone;
-  $('bizTag').value=db.settings.tag;$('bizLocation').value=db.settings.location;
- }
+  renderHome();renderCreditBook();renderReceipts();renderCustomers();renderStock();renderExpenses();renderReports();
+  populateAiTargets();
+  generateAiMessage();
+  const s=db.settings;
+  if($('headerSubText'))$('headerSubText').textContent=(s.name||'Kanish Suf Cosmetics').toUpperCase()+' · BUSINESS BOOK';
+  if($('storeStamp'))$('storeStamp').innerHTML=`<strong>${esc(s.name)}</strong> &middot; ${esc(s.tag)}<br>Tel: ${esc(s.phone)} &middot; ${esc(s.location)}`;
+  if($('bizName')){
+    $('bizName').value=s.name;$('bizPhone').value=s.phone;
+    $('bizTag').value=s.tag;$('bizLocation').value=s.location;
+    $('bizTerms').value=s.terms||DEFAULT_TERMS;
+  }
 }
 
 function saveSettings(){
- db.settings={name:$('bizName').value.trim()||'Kanish Suf Cosmetics',phone:$('bizPhone').value.trim(),tag:$('bizTag').value.trim(),location:$('bizLocation').value.trim()};
- save();alert('Business details saved.');
+  db.settings={
+    name:$('bizName').value.trim()||'Kanish Suf Cosmetics',
+    phone:$('bizPhone').value.trim(),
+    tag:$('bizTag').value.trim(),
+    location:$('bizLocation').value.trim(),
+    terms:$('bizTerms').value.trim()||DEFAULT_TERMS
+  };
+  save();alert('Business details & terms saved.');
 }
 
 function download(name,content,type){
- const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
+  const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
 }
 
 function backupData(){
- const data={...db,backupVersion:2,backupDate:new Date().toISOString()};
- download('Kanish-Suf-Backup-'+today()+'.json',JSON.stringify(data,null,2),'application/json');
- $('backupMsg').textContent='Backup downloaded. Move a copy to Google Drive or another safe place.';
+  db.lastBackup=new Date().toISOString();
+  save();
+  const data={...db,backupVersion:3,backupDate:db.lastBackup};
+  download('Kanish-Suf-Backup-'+today()+'.json',JSON.stringify(data,null,2),'application/json');
+  $('backupMsg').textContent='Backup downloaded. Move a copy to Google Drive or another safe place.';
 }
 
 function restoreData(ev){
- const f=ev.target.files[0];if(!f)return;
- const reader=new FileReader();
- reader.onload=()=>{
-  try{
-   const x=JSON.parse(reader.result);
-   if(!Array.isArray(x.receipts)||!Array.isArray(x.stock)||!Array.isArray(x.expenses))throw Error('This does not look like a valid Kanish Suf backup.');
-   if(!confirm('Restore this backup? Current records on this phone will be replaced.'))return;
-   db={...db,...x};save();$('backupMsg').textContent='Backup restored successfully.';alert('Your backup has been restored.');
-  }catch(e){alert(e.message||'Could not read backup.')}
-  ev.target.value='';
- };
- reader.readAsText(f);
+  const f=ev.target.files[0];if(!f)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const x=JSON.parse(reader.result);
+      if(!Array.isArray(x.receipts)||!Array.isArray(x.stock)||!Array.isArray(x.expenses))throw Error('This does not look like a valid Kanish Suf backup.');
+      if(!confirm('Restore this backup? Current records on this phone will be replaced.'))return;
+      db={...db,...x};save();$('backupMsg').textContent='Backup restored successfully.';alert('Your backup has been restored.');
+    }catch(e){alert(e.message||'Could not read backup.')}
+    ev.target.value='';
+  };
+  reader.readAsText(f);
 }
 
 function exportCSV(){
- const rows=[['Receipt','Date','Customer','Phone','Method','Total UGX','Paid UGX','Balance UGX','Items']];
- db.receipts.forEach(r=>rows.push([r.no,r.date,r.customer,r.phone,r.method,r.total,r.paid,r.balance,r.lines.map(x=>`${x.name} x${x.qty}`).join('; ')]));
- const csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
- download('Kanish-Suf-Sales-'+today()+'.csv',csv,'text/csv');
+  const rows=[['Receipt','Date','Due Date','Customer','Phone','Method','Total UGX','Paid UGX','Balance UGX','Items']];
+  db.receipts.forEach(r=>rows.push([r.no,r.date,r.dueDate||'',r.customer,r.phone,r.method,r.total,r.paid,r.balance,r.lines.map(x=>`${x.name} x${x.qty}`).join('; ')]));
+  const csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  download('Kanish-Suf-Sales-'+today()+'.csv',csv,'text/csv');
 }
 
 function clearAll(){
- if(!confirm('Are you sure? This deletes every receipt, customer, product and expense stored in this browser.'))return;
- if(!confirm('Final confirmation: permanently clear all app data?'))return;
- localStorage.removeItem(KEY);
- db={receipts:[],customers:[],stock:[],expenses:[],settings:{name:'Kanish Suf Cosmetics',phone:'0742 350513',tag:'Your Skin, Our Passion',location:'Busia & Jinja'},next:1};
- newSale();save();alert('App data cleared.');
+  if(!confirm('Are you sure? This deletes every receipt, customer, product and expense stored in this browser.'))return;
+  if(!confirm('Final confirmation: permanently clear all app data?'))return;
+  localStorage.removeItem(KEY);
+  db={receipts:[],customers:[],stock:[],expenses:[],settings:{name:'Kanish Suf Cosmetics',phone:'0742 350513 / 0786 322661',tag:'Your Skin, Our Passion',location:'Busia & Jinja',terms:DEFAULT_TERMS},next:1,lastBackup:null};
+  newSale();save();alert('App data cleared.');
 }
 
 async function installApp(){
- if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null}
- else $('installMsg').textContent='If the install prompt is not available, use Chrome menu ⋮ → Install app / Add to Home screen. This works after the app is hosted over HTTPS.';
+  if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null}
+  else $('installMsg').textContent='If the install prompt is not available, use Chrome menu ⋮ → Install app / Add to Home screen. This works after the app is hosted over HTTPS.';
 }
 
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installBtn').classList.remove('hidden')});
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
 load();
 $('saleDate').value=today();
 $('expDate').value=today();
